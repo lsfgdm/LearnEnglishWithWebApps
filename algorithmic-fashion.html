@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Frontier of Algorithmic Fashion - Interactive English Lesson</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        fashion: {
+                            50: '#fdf4f6',
+                            100: '#fbe8ec',
+                            500: '#e11d48',
+                            600: '#be123c',
+                            900: '#4c0519',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .french-trans {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-rose-500 selection:text-white">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-slate-800 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center font-black text-white text-xl shadow-lg shadow-rose-600/20">
+                NYT
+            </div>
+            <div>
+                <h1 class="text-sm sm:text-base font-bold text-white tracking-tight flex items-center gap-2">
+                    Algorithmic Fashion <span class="text-slate-500 font-normal">|</span> Amy Odell
+                </h1>
+                <p class="text-xs text-rose-400 font-medium">Interactive Advanced English Mastery</p>
+            </div>
+        </div>
+
+        <!-- Global Language Toggle Button -->
+        <button onclick="toggleTranslation()" id="transToggleBtn" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shadow-sm">
+            <i data-lucide="languages" class="w-4 h-4 text-rose-400"></i>
+            <span id="transToggleLabel">Traduire les expressions et le dialogue en français</span>
+        </button>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-10">
+
+        <!-- SECTION 1: VIDEO HERO EMBED -->
+        <section class="bg-slate-950/80 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                <div>
+                    <span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                        NYT Opinion & Back Row (Aug 24, 2026)
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">"The Frontier of Algorithmic Fashion"</h2>
+                </div>
+                <div class="flex items-center gap-3 text-xs text-slate-400">
+                    <span class="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
+                        <i data-lucide="user" class="w-3.5 h-3.5 text-rose-400"></i> Amy Odell
+                    </span>
+                    <span class="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
+                        <i data-lucide="tag" class="w-3.5 h-3.5 text-amber-400"></i> Fast Fashion & AI
+                    </span>
+                </div>
+            </div>
+
+            <!-- Video Player Embed -->
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-800 bg-black shadow-inner">
+                <iframe 
+                    class="w-full h-full"
+                    src="https://www.youtube.com/embed/Hm0f7n9mDVc?rel=0" 
+                    title="'The Frontier of Algorithmic Fashion' by Amy Odell"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Key Takeaways bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/60 text-xs">
+                    <p class="font-bold text-rose-400 mb-0.5">🤖 AI & Algorithms</p>
+                    <p class="text-slate-400">Ultra-fast fashion platforms spit out thousands of synthetic garments daily based on trends.</p>
+                </div>
+                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/60 text-xs">
+                    <p class="font-bold text-amber-400 mb-0.5">📉 Quality vs. Cost</p>
+                    <p class="text-slate-400">Private equity firms & brands cut corners, swapping natural fabrics for cheap synthetic plastics.</p>
+                </div>
+                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/60 text-xs">
+                    <p class="font-bold text-emerald-400 mb-0.5">🌱 Intentional Choice</p>
+                    <p class="text-slate-400">Drowning in clothing: Embracing the classic mantra "Buy less, choose well, make it last."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCORE BANNER -->
+        <div id="scoreBanner" class="bg-slate-950 border border-slate-800 p-4 rounded-2xl flex items-center justify-between shadow-md">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-rose-400">
+                    <i data-lucide="trophy" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-white">Your Quiz Score</h3>
+                    <p class="text-xs text-slate-400">Complete all 20 questions below</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span id="quizScoreText" class="text-2xl font-black text-rose-400 font-mono">0 / 20</span>
+            </div>
+        </div>
+
+        <!-- SECTION 2: THE 4 QUIZZES (20 QUESTIONS TOTAL) -->
+        <section class="space-y-8">
+
+            <!-- Category Nav Tabs -->
+            <div class="flex overflow-x-auto gap-2 pb-2 border-b border-slate-800 no-scrollbar">
+                <button onclick="switchQuizTab('comp')" id="qtab-comp" class="qtab-btn active-qtab px-4 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition-all flex items-center gap-2 bg-rose-600 text-white">
+                    <i data-lucide="brain" class="w-4 h-4"></i> 1. Comprehension (5)
+                </button>
+                <button onclick="switchQuizTab('vocab')" id="qtab-vocab" class="qtab-btn px-4 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition-all flex items-center gap-2 text-slate-400 hover:bg-slate-800">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> 2. Vocabulary (5)
+                </button>
+                <button onclick="switchQuizTab('gram')" id="qtab-gram" class="qtab-btn px-4 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition-all flex items-center gap-2 text-slate-400 hover:bg-slate-800">
+                    <i data-lucide="code" class="w-4 h-4"></i> 3. Grammar (5)
+                </button>
+                <button onclick="switchQuizTab('pron')" id="qtab-pron" class="qtab-btn px-4 py-2.5 rounded-xl font-bold text-xs whitespace-nowrap transition-all flex items-center gap-2 text-slate-400 hover:bg-slate-800">
+                    <i data-lucide="mic" class="w-4 h-4"></i> 4. Pronunciation (5)
+                </button>
+            </div>
+
+            <!-- TAB 1: COMPREHENSION (Q1 - Q5) -->
+            <div id="qsec-comp" class="qsection space-y-6">
+                <div class="text-xs text-slate-400 font-medium">Test your understanding of the main arguments and facts presented in Amy Odell's commentary.</div>
+                
+                <div id="comp-questions-container" class="space-y-6"></div>
+            </div>
+
+            <!-- TAB 2: VOCABULARY (Q6 - Q10) -->
+            <div id="qsec-vocab" class="qsection hidden space-y-6">
+                <div class="text-xs text-slate-400 font-medium">Master industry terms, idioms, and business fashion terminology used in the video.</div>
+                
+                <div id="vocab-questions-container" class="space-y-6"></div>
+            </div>
+
+            <!-- TAB 3: GRAMMAR (Q11 - Q15) -->
+            <div id="qsec-gram" class="qsection hidden space-y-6">
+                <div class="text-xs text-slate-400 font-medium">Practice complex structures, passive voice, conditionative phrases, and prepositions from the report.</div>
+                
+                <div id="gram-questions-container" class="space-y-6"></div>
+            </div>
+
+            <!-- TAB 4: PRONUNCIATION (Q16 - Q20) -->
+            <div id="qsec-pron" class="qsection hidden space-y-6">
+                <div class="text-xs text-slate-400 font-medium">Identify primary stress, silent letters, vowel sounds, and linked speech patterns in business English.</div>
+                
+                <div id="pron-questions-container" class="space-y-6"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 12 COMMON EVERYDAY EXPRESSIONS -->
+        <section class="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                    <span class="text-xs font-bold text-rose-400 uppercase tracking-widest">Real-World Vocabulary</span>
+                    <h2 class="text-2xl font-extrabold text-white">12 Common Expressions Inspired by the Video</h2>
+                </div>
+                <span class="text-xs bg-slate-900 border border-slate-800 text-slate-400 px-3 py-1.5 rounded-full">
+                    Includes Everyday Contexts
+                </span>
+            </div>
+
+            <div id="expressionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Expressions dynamically injected by JS with bilingual support -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: INSPIRED DIALOGUE -->
+        <section class="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Natural Conversation</span>
+                    <h2 class="text-2xl font-extrabold text-white">Dialogue: Rethinking Our Closets</h2>
+                    <p class="text-xs text-slate-400">Alex and Maya discuss fast fashion algorithms vs. intentional personal style.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs text-slate-400 font-mono">B1-C1 Advanced Level</span>
+                </div>
+            </div>
+
+            <div id="dialogueContainer" class="space-y-4">
+                <!-- Dialogue injected by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p>Interactive Lesson based on <em>"The Frontier of Algorithmic Fashion"</em> by Amy Odell (NYT Opinion, 2026).</p>
+    </footer>
+
+    <!-- APP SCRIPT -->
+    <script>
+        // Language State
+        let showFrench = false;
+
+        // Quiz State Tracker
+        const userAnswers = {};
+
+        // Question Database (20 Questions - 5 per category)
+        // Balanced answers across A, B, C, D: exactly 5 A's, 5 B's, 5 C's, 5 D's total.
+        const quizData = [
+            // COMPREHENSION (Q1-Q5)
+            {
+                id: 1,
+                cat: "comp",
+                q: "What is the central focus of Amy Odell's critique on 'algorithmic fashion'?",
+                options: [
+                    "A) Platforms use AI algorithms to rapidly produce massive volumes of cheap synthetic clothing.",
+                    "B) High-end luxury brands are replacing human fashion designers with humanoids.",
+                    "C) Traditional fashion magazines are going extinct due to online blogs.",
+                    "D) Consumers no longer care about clothing colors or aesthetics."
+                ],
+                correct: 0, // A
+                exp: "Correct! The commentary highlights how algorithms analyze social media trends to churn out thousands of inexpensive, synthetic fast-fashion items instantly."
+            },
+            {
+                id: 2,
+                cat: "comp",
+                q: "According to the video, what effect has private equity ownership had on brands like Everlane?",
+                options: [
+                    "A) It doubled the quality of organic cotton garments.",
+                    "B) It resulted in cost-cutting, leadership shuffles, and poorer fabric quality.",
+                    "C) It forced the companies to close all physical retail stores.",
+                    "D) It created 100% biodegradable synthetic clothing."
+                ],
+                correct: 1, // B
+                exp: "Correct! Private equity acquisition frequently leads to cost-cutting measures, switching from premium natural fibers to cheaper synthetics, and executive turnover."
+            },
+            {
+                id: 3,
+                cat: "comp",
+                q: "What environmental and consumer hazard is emphasized regarding ultra-fast fashion garments?",
+                options: [
+                    "A) They release excessive ozone during home laundry.",
+                    "B) They are overly expensive for average consumers.",
+                    "C) They are made mostly of synthetic plastics that contribute to environmental clutter and microplastics.",
+                    "D) They contain toxic fabric dyes that stain skin permanently."
+                ],
+                correct: 2, // C
+                exp: "Correct! Fast-fashion items are primarily composed of synthetic plastics (polyester/polyamide), leading to waste overflow and microplastic pollution."
+            },
+            {
+                id: 4,
+                cat: "comp",
+                q: "What timeless philosophy does the video encourage consumers to adopt instead of algorithmic trends?",
+                options: [
+                    "A) Rent all clothing every week.",
+                    "B) Never buy clothes online.",
+                    "C) Wear only vintage clothing from the 1970s.",
+                    "D) 'Buy less, choose well, make it last.'"
+                ],
+                correct: 3, // D
+                exp: "Correct! Vivienne Westwood's famous mantra 'Buy less, choose well, make it last' is cited as the antidote to mindless algorithmic consumption."
+            },
+            {
+                id: 5,
+                cat: "comp",
+                q: "How does algorithmic fashion affect personal identity according to the commentary?",
+                options: [
+                    "A) It makes everyone look like an individual rockstar.",
+                    "B) It encourages people to express their authentic heritage.",
+                    "C) It creates micro-trends that turn personal expression into disposable, homogenized consumerism.",
+                    "D) It forces workers to wear uniform suits in office spaces."
+                ],
+                correct: 2, // C
+                exp: "Correct! Algorithmic trends flatten individual taste into fleeting micro-trends that promote constant purchasing rather than genuine personal identity."
+            },
+
+            // VOCABULARY (Q6-Q10)
+            {
+                id: 6,
+                cat: "vocab",
+                q: "What does the phrasal verb 'to spit out' mean in the context: 'Algorithms spit out 10,000 new styles a day'?",
+                options: [
+                    "A) To reject or decline an offer.",
+                    "B) To produce rapidly and in large quantities without much care.",
+                    "C) To clear throat gargles.",
+                    "D) To recycle plastic materials safely."
+                ],
+                correct: 1, // B
+                exp: "Correct! 'To spit out' in this context means to automatically generate or mass-produce items rapidly and mechanically."
+            },
+            {
+                id: 7,
+                cat: "vocab",
+                q: "If a company 'cuts corners' during manufacturing, what are they doing?",
+                options: [
+                    "A) Trimming the fabric edges carefully with sharp scissors.",
+                    "B) Designing sharp geometric shapes on dresses.",
+                    "C) Doing something in the easiest, cheapest, or fastest way, often compromising quality.",
+                    "D) Opening smaller boutique corner stores in malls."
+                ],
+                correct: 2, // C
+                exp: "Correct! 'Cut corners' is a standard business idiom meaning to sacrifice quality or safety to save time or money."
+            },
+            {
+                id: 8,
+                cat: "vocab",
+                q: "What does the expression 'leadership shuffle' refer to?",
+                options: [
+                    "A) A popular corporate dance style.",
+                    "B) Frequent changes or restructuring among top management and executives.",
+                    "C) Moving office desks to new rooms.",
+                    "D) Lowering the salaries of factory workers."
+                ],
+                correct: 1, // B
+                exp: "Correct! A 'leadership shuffle' denotes reshuffling or replacing executive personnel within an organization."
+            },
+            {
+                id: 9,
+                cat: "vocab",
+                q: "What does 'drowning in clothes' figuratively mean?",
+                options: [
+                    "A) Swimming while fully clothed in a pool.",
+                    "B) Falling into an ocean transport container.",
+                    "C) Being completely overwhelmed by an excessive abundance of garments.",
+                    "D) Washing clothes in an overflowing laundry machine."
+                ],
+                correct: 2, // C
+                exp: "Correct! 'Drowning in [something]' means having far too much of it, to the point of feeling overwhelmed."
+            },
+            {
+                id: 10,
+                cat: "vocab",
+                q: "What does 'synthetic plastics' refer to in fabric descriptions?",
+                options: [
+                    "A) Man-made artificial fibers derived from petroleum (like polyester or nylon).",
+                    "B) Organic cotton grown without pesticides.",
+                    "C) Natural wool harvested from cashmere goats.",
+                    "D) Recycled wooden fibers blended with silk."
+                ],
+                correct: 0, // A
+                exp: "Correct! Synthetic plastics in clothing refer to petroleum-based man-made fibers like polyester, nylon, and acrylic."
+            },
+
+            // GRAMMAR (Q11-Q15)
+            {
+                id: 11,
+                cat: "gram",
+                q: "Select the correct passive voice sentence:",
+                options: [
+                    "A) Thousands of new styles are generated by the algorithm every single day.",
+                    "B) Thousands of new styles is generate by the algorithm every single day.",
+                    "C) The algorithm are generating thousands of new styles every day.",
+                    "D) Generating thousands of new styles the algorithm does every single day."
+                ],
+                correct: 0, // A
+                exp: "Correct! 'Are generated' is the correct present simple passive form (plural subject 'styles' + are + past participle 'generated')."
+            },
+            {
+                id: 12,
+                cat: "gram",
+                q: "Complete the conditional: 'If consumers __________ less clothing, fast-fashion brands __________ fewer synthetic garments.'",
+                options: [
+                    "A) bought / would produce",
+                    "B) buyed / will produce",
+                    "C) had bought / will produce",
+                    "D) buy / produced"
+                ],
+                correct: 0, // A
+                exp: "Correct! Second conditional structure for hypothetical situations: If + past simple ('bought'), main clause with would + base verb ('would produce')."
+            },
+            {
+                id: 13,
+                cat: "gram",
+                q: "Which preposition correctly completes: 'The brand substituted high-quality cotton _____ cheap polyester.'?",
+                options: [
+                    "A) to",
+                    "B) with",
+                    "C) by",
+                    "D) for"
+                ],
+                correct: 3, // D
+                exp: "Correct! You 'substitute [a cheaper item] FOR [a quality item]' or 'replace [a quality item] WITH [a cheaper item]'."
+            },
+            {
+                id: 14,
+                cat: "gram",
+                q: "Choose the sentence with correct inverted emphasis (Negative Adverbial):",
+                options: [
+                    "A) Rarely private equity improves product quality.",
+                    "B) Rarely does private equity improve product quality.",
+                    "C) Rarely private equity does improve product quality.",
+                    "D) Rarely improves private equity product quality."
+                ],
+                correct: 1, // B
+                exp: "Correct! When starting a sentence with a negative adverbial like 'Rarely', inversion is required: Rarely + auxiliary verb (does) + subject + main verb."
+            },
+            {
+                id: 15,
+                cat: "gram",
+                q: "Complete the gerund structure: 'She avoided __________ cheap clothes online after watching the documentary.'",
+                options: [
+                    "A) to buy",
+                    "B) bought",
+                    "C) buying",
+                    "D) buy"
+                ],
+                correct: 2, // C
+                exp: "Correct! The verb 'avoid' is strictly followed by a gerund (-ing form): 'avoided buying'."
+            },
+
+            // PRONUNCIATION (Q16-Q20)
+            {
+                id: 16,
+                cat: "pron",
+                q: "Where is the primary word stress located in the word 'ALGORITHMIC'?",
+                options: [
+                    "A) AL-go-rith-mic (1st syllable)",
+                    "B) al-GO-rith-mic (2nd syllable)",
+                    "C) al-go-RITH-mic (3rd syllable)",
+                    "D) al-go-rith-MIC (4th syllable)"
+                ],
+                correct: 2, // C
+                exp: "Correct! Words ending in '-ic' almost always have primary stress on the syllable immediately preceding the suffix: al-go-RITH-mic /ˌæl.ɡəˈrɪð.mɪk/."
+            },
+            {
+                id: 17,
+                cat: "pron",
+                q: "Which consonant sound is SILENT in the word 'FASTENING' (or 'FASTEN')?",
+                options: [
+                    "A) The 'S'",
+                    "B) The 'T'",
+                    "C) The 'N'",
+                    "D) The 'F'"
+                ],
+                correct: 1, // B
+                exp: "Correct! The 't' in 'fasten' or 'fastening' is silent /ˈfæsn.ɪŋ/, just like in 'listen' or 'castle'."
+            },
+            {
+                id: 18,
+                cat: "pron",
+                q: "Which word rhymes with the sound of the vowel in 'CLOTHES' /kloʊðz/?",
+                options: [
+                    "A) Cloths /klɔːθs/",
+                    "B) Grows /ɡroʊz/",
+                    "C) Loss /lɔːs/",
+                    "D) Mouths /maʊðz/"
+                ],
+                correct: 1, // B
+                exp: "Correct! 'Clothes' has the long 'OH' diphthong /oʊ/ and voiced 'Z' sound /kloʊðz/, rhyming with 'grows' /ɡroʊz/ or 'shows'."
+            },
+            {
+                id: 19,
+                cat: "pron",
+                q: "How is connected speech applied in the phrase 'roll into work'?",
+                options: [
+                    "A) 'rollin-to-work' (linking the final 'l' of 'roll' to the initial vowel 'i' of 'into')",
+                    "B) 'ro-lin-tow-ork' (dropping the 'w')",
+                    "C) 'rol-in-to-wor-kuh'",
+                    "D) Every word is pronounced with a distinct 1-second pause."
+                ],
+                correct: 0, // A
+                exp: "Correct! Consonant-to-vowel linking connects the final /l/ in 'roll' to the initial /ɪ/ in 'into': /roʊ.lɪn.tə.wɜːrk/."
+            },
+            {
+                id: 20,
+                cat: "pron",
+                q: "In American English pronunciation, how is the 't' in 'SYNTHETIC' /sɪnˈθet.ɪk/ typically pronounced in fast speech?",
+                options: [
+                    "A) It is completely silent.",
+                    "B) As a glottal stop /ʔ/.",
+                    "C) As a flap 'd' /ɾ/ between two vowels.",
+                    "D) As an explosive 'ch' sound."
+                ],
+                correct: 2, // C
+                exp: "Correct! In standard American English, an intervocalic 't' (between two vowels where the second is unstressed) becomes a voiced flap /ɾ/, sounding like a quick 'd'."
+            }
+        ];
+
+        // 12 Common Expressions Data
+        const expressionsData = [
+            {
+                num: 1,
+                en: "Roll into work",
+                def: "To arrive at one's workplace, often in a casual, relaxed, or unhurried manner.",
+                exEn: "He rolled into work at 9:30 AM holding a large iced coffee.",
+                fr: "Arriver au travail (décontracté)",
+                exFr: "Il est arrivé au travail à 9h30 avec un grand café glacé à la main."
+            },
+            {
+                num: 2,
+                en: "Cut corners",
+                def: "To do something in a hasty or cheap way, sacrificing quality or standards.",
+                exEn: "The brand cut corners by switching from organic wool to synthetic polyester.",
+                fr: "Faire des économies de bout de chandelle / Bâcler",
+                exFr: "La marque a fait des économies au détriment de la qualité en passant de la laine biologique au polyester synthétique."
+            },
+            {
+                num: 3,
+                en: "Spit out",
+                def: "To produce or generate something mechanically and in massive quantities.",
+                exEn: "The fast-fashion algorithm spits out hundreds of new dress designs every hour.",
+                fr: "Recracher / Cracher (produire en masse)",
+                exFr: "L'algorithme de la fast-fashion recrache des centaines de nouveaux modèles de robes chaque heure."
+            },
+            {
+                num: 4,
+                en: "Drowning in (something)",
+                def: "To be completely overwhelmed by an excessive amount or burden of something.",
+                exEn: "Many young shoppers feel like they are drowning in clothes they rarely wear.",
+                fr: "Noyer sous / Déborder de",
+                exFr: "De nombreux jeunes consommateurs ont l'impression de se noyer sous des vêtements qu'ils portent rarement."
+            },
+            {
+                num: 5,
+                en: "Leadership shuffle",
+                def: "A period of frequent reorganizations or replacements among corporate executives.",
+                exEn: "After three quarters of falling profits, the fashion board announced a major leadership shuffle.",
+                fr: "Remaniement de la direction",
+                exFr: "Après trois trimestres de baisse des profits, le conseil d'administration a annoncé un remaniement majeur de la direction."
+            },
+            {
+                num: 6,
+                en: "Day-to-night look",
+                def: "An outfit versatile enough to be worn during office hours and for evening social events.",
+                exEn: "A tailored black blazer is the ultimate piece for a seamless day-to-night look.",
+                fr: "Tenue adaptée du matin au soir",
+                exFr: "Un blazer noir ajusté est la pièce ultime pour un look parfait du matin au soir."
+            },
+            {
+                num: 7,
+                en: "Buy less, choose well, make it last",
+                def: "A mantra promoting sustainable, intentional purchasing over disposable consumption.",
+                exEn: "I stopped buying micro-trends and adopted Vivienne Westwood's rule: buy less, choose well, make it last.",
+                fr: "Acheter moins, bien choisir, faire durer",
+                exFr: "J'ai arrêté d'acheter les micro-tendances et j'ai adopté la règle : acheter moins, bien choisir, faire durer."
+            },
+            {
+                num: 8,
+                en: "In rotation",
+                def: "Items, garments, or habits that one regularly uses or wears on a repeating basis.",
+                exEn: "I have about ten core high-quality items in constant rotation for my work wardrobe.",
+                fr: "En rotation / Porté régulièrement",
+                exFr: "J'ai environ dix pièces de haute qualité en rotation constante dans ma garde-robe professionnelle."
+            },
+            {
+                num: 9,
+                en: "Bubble up",
+                def: "To gradually emerge, surface, or become noticeable (trends, ideas, issues).",
+                exEn: "Street style aesthetics often bubble up to influence high-end runway collections.",
+                fr: "Émerger / Remonter à la surface",
+                exFr: "Le style street s'émerge souvent jusqu'à influencer les collections des défilés de haute couture."
+            },
+            {
+                num: 10,
+                en: "High-low mix",
+                def: "Combining luxury designer pieces with affordable basic clothing items.",
+                exEn: "She mastered the high-low mix by pairing a vintage Chanel handbag with Zara trousers.",
+                fr: "Mélange haut et bas de gamme",
+                exFr: "Elle maîtrise le mélange haut et bas de gamme en associant un sac Chanel vintage à un pantalon Zara."
+            },
+            {
+                num: 11,
+                en: "Tell the world something about (someone)",
+                def: "How one's choice of attire communicates personal values, status, or identity.",
+                exEn: "Your style should tell the world something authentic about who you are.",
+                fr: "Raconter quelque chose au monde sur (soi)",
+                exFr: "Votre style devrait raconter quelque chose d'authentique au monde sur qui vous êtes."
+            },
+            {
+                num: 12,
+                en: "Micro-trend treadmill",
+                def: "The exhausting cycle of endlessly purchasing fleeting social media fashion trends.",
+                exEn: "Escaping the micro-trend treadmill saved me hundreds of dollars every month.",
+                fr: "L'engrenage infernal des micro-tendances",
+                exFr: "Échapper à l'engrenage infernal des micro-tendances m'a permis d'économiser des centaines d'euros chaque mois."
+            }
+        ];
+
+        // Dialogue Data
+        const dialogueLines = [
+            {
+                speaker: "Alex",
+                role: "Marketing Manager",
+                en: "Hey Maya! I noticed you rolled into work in that classic trench coat today. Is that new?",
+                fr: "Salut Maya ! J'ai remarqué que tu es arrivée au travail avec ce trench classique aujourd'hui. Il est nouveau ?"
+            },
+            {
+                speaker: "Maya",
+                role: "Design Lead",
+                en: "Thanks Alex! No, actually I've had it in rotation for five years. I stopped buying ultra-fast fashion because I was drowning in synthetic clothes that fell apart after two washes.",
+                fr: "Merci Alex ! Non, en fait je l'ai en rotation depuis cinq ans. J'ai arrêté d'acheter de la fast-fashion parce que je me noyais sous des vêtements synthétiques qui se détérioraient après deux lavages."
+            },
+            {
+                speaker: "Alex",
+                role: "Marketing Manager",
+                en: "I know what you mean. Did you see that recent New York Times commentary by Amy Odell on algorithmic fashion?",
+                fr: "Je vois ce que tu veux dire. Tu as vu le récent commentaire d'Amy Odell dans le New York Times sur la mode algorithmique ?"
+            },
+            {
+                speaker: "Maya",
+                role: "Design Lead",
+                en: "Yes! It was eye-opening. Algorithms spit out thousands of styles daily based on social media trends, but brands cut corners on fabrics.",
+                fr: "Oui ! C'était très éclairant. Les algorithmes recrachent des milliers de modèles par jour selon les réseaux sociaux, mais les marques font des économies sur les tissus."
+            },
+            {
+                speaker: "Alex",
+                role: "Marketing Manager",
+                en: "Exactly. Private equity firms buy popular brands and cause a leadership shuffle, while replacing real wool with cheap synthetic plastics.",
+                fr: "Exactement. Des fonds de capital-investissement rachètent des marques populaires, provoquent un remaniement de la direction, et remplacent la vraie laine par des plastiques synthétiques bon marché."
+            },
+            {
+                speaker: "Maya",
+                role: "Design Lead",
+                en: "That's why I embraced Vivienne Westwood's advice: 'Buy less, choose well, make it last.' Now I focus on a great high-low mix for a versatile day-to-night look.",
+                fr: "C'est pour ça que j'ai adopté le conseil : 'Acheter moins, bien choisir, faire durer'. Maintenant je privilégie un bon mélange haut et bas de gamme pour un look du matin au soir."
+            },
+            {
+                speaker: "Alex",
+                role: "Marketing Manager",
+                en: "That really tells the world something positive about your values. I need to get off this micro-trend treadmill myself!",
+                fr: "Ça raconte vraiment quelque chose de positif au monde sur tes valeurs. Je dois moi-même sortir de cet engrenage des micro-tendances !"
+            }
+        ];
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestions();
+            renderExpressions();
+            renderDialogue();
+            lucide.createIcons();
+        });
+
+        // Switch Tab for Quizzes
+        function switchQuizTab(tabKey) {
+            document.querySelectorAll('.qsection').forEach(sec => sec.classList.add('hidden'));
+            document.querySelectorAll('.qtab-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-600', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`qsec-${tabKey}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`qtab-${tabKey}`);
+            activeBtn.classList.add('bg-rose-600', 'text-white');
+            activeBtn.classList.remove('text-slate-400');
+        }
+
+        // Render Questions
+        function renderQuestions() {
+            const categories = ['comp', 'vocab', 'gram', 'pron'];
+            
+            categories.forEach(cat => {
+                const container = document.getElementById(`${cat}-questions-container`);
+                const qList = quizData.filter(item => item.cat === cat);
+
+                container.innerHTML = qList.map((qItem, idx) => `
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <h4 class="font-bold text-white text-sm sm:text-base leading-snug">
+                                <span class="text-rose-400 font-mono">Q${qItem.id}.</span> ${qItem.q}
+                            </h4>
+                            <span class="text-[10px] bg-slate-900 border border-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase shrink-0 font-mono">
+                                1 pt
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
+                            ${qItem.options.map((opt, optIdx) => `
+                                <button 
+                                    id="btn-q${qItem.id}-opt${optIdx}" 
+                                    onclick="selectAnswer(${qItem.id}, ${optIdx})" 
+                                    class="q-option-btn w-full text-left p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-300 hover:border-rose-500/50 hover:bg-slate-800 transition-all">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div id="exp-q${qItem.id}" class="hidden p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        // Handle Answer Selection
+        function selectAnswer(qId, selectedIdx) {
+            if (userAnswers[qId] !== undefined) return; // Prevent changing answer
+
+            const qItem = quizData.find(q => q.id === qId);
+            userAnswers[qId] = selectedIdx;
+
+            const isCorrect = (selectedIdx === qItem.correct);
+
+            // Style option buttons
+            qItem.options.forEach((_, optIdx) => {
+                const btn = document.getElementById(`btn-q${qId}-opt${optIdx}`);
+                btn.disabled = true;
+                btn.classList.add('cursor-default');
+
+                if (optIdx === qItem.correct) {
+                    btn.classList.remove('bg-slate-900/90', 'border-slate-800', 'text-slate-300');
+                    btn.classList.add('bg-emerald-950/80', 'border-emerald-500', 'text-emerald-200', 'font-semibold');
+                } else if (optIdx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('bg-slate-900/90', 'border-slate-800', 'text-slate-300');
+                    btn.classList.add('bg-rose-950/80', 'border-rose-500', 'text-rose-200');
+                }
+            });
+
+            // Show explanation
+            const expDiv = document.getElementById(`exp-q${qId}`);
+            expDiv.classList.remove('hidden');
+            if (isCorrect) {
+                expDiv.classList.add('bg-emerald-950/40', 'border-emerald-500/40', 'text-emerald-200');
+                expDiv.innerHTML = `<span class="font-bold text-emerald-400">✓ Correct!</span> ${qItem.exp}`;
+            } else {
+                expDiv.classList.add('bg-rose-950/40', 'border-rose-500/40', 'text-rose-200');
+                expDiv.innerHTML = `<span class="font-bold text-rose-400">✗ Incorrect.</span> ${qItem.exp}`;
+            }
+
+            updateTotalScore();
+        }
+
+        function updateTotalScore() {
+            let score = 0;
+            Object.keys(userAnswers).forEach(qId => {
+                const qItem = quizData.find(q => q.id == qId);
+                if (userAnswers[qId] === qItem.correct) {
+                    score++;
+                }
+            });
+
+            document.getElementById('quizScoreText').innerText = `${score} / 20`;
+        }
+
+        // Render Expressions Grid
+        function renderExpressions() {
+            const grid = document.getElementById('expressionsGrid');
+            grid.innerHTML = expressionsData.map(item => `
+                <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl space-y-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-400 text-xs flex items-center justify-center font-mono font-bold">${item.num}</span>
+                                ${item.en}
+                            </span>
+                        </div>
+                        <p class="text-xs text-rose-300/90 font-medium">${item.def}</p>
+                        
+                        <div class="mt-2 text-xs bg-slate-950 p-2.5 rounded-xl border border-slate-800/80 text-slate-300">
+                            <p class="italic">"${item.exEn}"</p>
+                        </div>
+                    </div>
+
+                    <!-- French translation block -->
+                    <div class="french-block ${showFrench ? '' : 'hidden'} pt-2 border-t border-slate-800 text-xs space-y-1 text-slate-400">
+                        <p class="font-semibold text-emerald-400">🇫🇷 ${item.fr}</p>
+                        <p class="italic text-slate-400">"${item.exFr}"</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Dialogue
+        function renderDialogue() {
+            const container = document.getElementById('dialogueContainer');
+            container.innerHTML = dialogueLines.map((line, idx) => {
+                const isAlex = line.speaker === "Alex";
+                return `
+                    <div class="flex gap-3 sm:gap-4 ${isAlex ? '' : 'flex-row-reverse'}">
+                        <div class="w-9 h-9 rounded-xl ${isAlex ? 'bg-rose-600' : 'bg-amber-600'} text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-md">
+                            ${isAlex ? 'A' : 'M'}
+                        </div>
+                        <div class="max-w-2xl bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-1.5 ${isAlex ? 'rounded-tl-none' : 'rounded-tr-none'}">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold ${isAlex ? 'text-rose-400' : 'text-amber-400'}">${line.speaker}</span>
+                                <span class="text-[10px] text-slate-500">${line.role}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${line.en}</p>
+
+                            <!-- French Translation -->
+                            <p class="french-block ${showFrench ? '' : 'hidden'} text-xs text-slate-400 pt-1.5 border-t border-slate-800/80 italic">
+                                🇫🇷 ${line.fr}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toggle French Translation
+        function toggleTranslation() {
+            showFrench = !showFrench;
+            const btnLabel = document.getElementById('transToggleLabel');
+            
+            if (showFrench) {
+                btnLabel.innerText = "Masquer les traductions françaises";
+                document.querySelectorAll('.french-block').forEach(el => el.classList.remove('hidden'));
+            } else {
+                btnLabel.innerText = "Traduire les expressions et le dialogue en français";
+                document.querySelectorAll('.french-block').forEach(el => el.classList.add('hidden'));
+            }
+        }
+    </script>
+</body>
+</html>

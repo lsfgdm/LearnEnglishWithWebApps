@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitcoin's Quantum Shield & Wall Street's 23/5 Shift — Interactive English Lesson</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0B1120',
+              800: '#111827',
+              700: '#1E293B',
+            },
+            btc: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .option-btn {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Top Fintech Editorial Header -->
+  <header class="bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Fintech &amp; Crypto English Lab
+          </span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+            Yahoo Finance • The Daily Wolf (Scott Melker)
+          </span>
+        </div>
+        <span class="text-xs font-semibold text-slate-400 bg-slate-800/80 px-3 py-1 rounded-full border border-slate-700">
+          Upper-Intermediate / Advanced (B2–C1)
+        </span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
+        Bitcoin's Quantum Shield &amp; <span class="text-amber-400">Wall Street's 23/5 Shift</span>
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed mb-6">
+        Watch the briefing on institutional quantum-security backing, corporate Bitcoin treasury unwinds, and NYSE's move toward 23/5 stablecoin margin collateral—then test your skills below.
+      </p>
+
+      <!-- Responsive 16:9 Embedded YouTube Video -->
+      <div class="relative w-full max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-700/80 bg-black">
+        <div class="relative pt-[56.25%]">
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/otuejGKZFfU"
+            title="BlackRock just bankrolled a fix for Bitcoin"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Section Navigation & Live Score Bar -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2.5 gap-2">
+        <!-- Jump Links -->
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+          <a href="#quiz-section" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+            1. Interactive Quiz (20)
+          </a>
+          <a href="#expressions-section" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+            2. Key Expressions (12)
+          </a>
+          <a href="#dialogue-section" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 transition">
+            3. Dialogue Practice
+          </a>
+        </div>
+
+        <!-- Score Pill & Reset -->
+        <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Quiz Score:</span>
+            <span id="live-score" class="text-sm font-extrabold text-slate-900">0 / 20</span>
+            <span id="answered-count" class="text-xs text-slate-500">(0 answered)</span>
+          </div>
+          <button
+            id="reset-quiz-btn"
+            type="button"
+            class="px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition cursor-pointer">
+            Reset Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <!-- =========================================================
+         SECTION 1: INTERACTIVE QUIZ (20 QUESTIONS)
+    ========================================================== -->
+    <section id="quiz-section" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-600 mb-1">Section 01 • Assessment</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Interactive Quiz (20 Questions)</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Test your comprehension, vocabulary, grammar, and pronunciation. Select an option to see instant feedback and a detailed explanation.
+          </p>
+        </div>
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-1.5" id="category-filters">
+          <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition cursor-pointer">
+            All (20)
+          </button>
+          <button type="button" data-filter="Comprehension" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+            Comprehension (5)
+          </button>
+          <button type="button" data-filter="Vocabulary" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+            Vocabulary (5)
+          </button>
+          <button type="button" data-filter="Grammar" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+            Grammar (5)
+          </button>
+          <button type="button" data-filter="Pronunciation" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition cursor-pointer">
+            Pronunciation (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 rounded-full h-2.5 mb-8 overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-amber-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quiz-container" class="space-y-8"></div>
+
+      <!-- Final Score Banner (appears when all 20 answered) -->
+      <div id="quiz-summary-banner" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-navy-900 to-slate-800 text-white shadow-xl border border-slate-700 animate-fadeIn">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Quiz Completed</span>
+            <h3 id="summary-headline" class="text-2xl font-extrabold mt-1">Great job! You scored 0 / 20</h3>
+            <p id="summary-subtext" class="text-slate-300 text-sm mt-1">Review any missed explanations above or reset the quiz to practice again.</p>
+          </div>
+          <button
+            type="button"
+            onclick="resetQuiz()"
+            class="px-5 py-3 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition cursor-pointer">
+            Retake All 20 Questions
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: 12 KEY ENGLISH EXPRESSIONS
+    ========================================================== -->
+    <section id="expressions-section" class="scroll-mt-24 pt-6 border-t border-slate-200">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-600 mb-1">Section 02 • Idioms &amp; Phrasal Verbs</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">12 Key Expressions from the Video</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Each expression features a custom visual illustration, an everyday real-life example, and an optional French translation toggle.
+          </p>
+        </div>
+        <button
+          id="toggle-all-expressions-btn"
+          type="button"
+          class="self-start md:self-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer">
+          Show All French Translations
+        </button>
+      </div>
+
+      <!-- 12 Expressions Grid -->
+      <div id="expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: DIALOGUE PRACTICE
+    ========================================================== -->
+    <section id="dialogue-section" class="scroll-mt-24 pt-6 border-t border-slate-200">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Dialogue Header -->
+        <div class="bg-navy-900 text-white p-6 sm:p-8 border-b border-slate-800">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">Section 03 • Real-World Conversation</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">Midnight Margin Call &amp; Quantum Upgrades</h2>
+              <p class="text-slate-300 text-sm mt-2 max-w-2xl">
+                <strong class="text-white">Context:</strong> Two colleagues, <span class="text-amber-300 font-semibold">Maya</span> (a fintech analyst) and <span class="text-sky-300 font-semibold">Liam</span> (a software engineer), grab coffee the morning after the NYSE shifts to 23/5 trading and major banks announce their quantum-security consortium.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="listen-dialogue-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <span id="listen-btn-label">Listen to Dialogue</span>
+              </button>
+              <button
+                id="toggle-all-dialogue-btn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer">
+                Show All French Translations
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dialogue Turns Container -->
+        <div id="dialogue-container" class="p-4 sm:p-8 space-y-4 bg-slate-50/70"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean English Footer -->
+  <footer class="bg-navy-900 text-slate-400 py-8 mt-16 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>Interactive ESL &amp; Fintech Learning Module • Based on Yahoo Finance / Scott Melker ("BlackRock just bankrolled a fix for Bitcoin")</p>
+      <a href="#quiz-section" class="text-amber-400 hover:text-amber-300 font-semibold">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Custom Toast Notification Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 animate-fadeIn"></div>
+
+  <script>
+    /* ==========================================================================
+       1. DATA: 20 QUIZ QUESTIONS
+       Correct answer indices (0=A, 1=B, 2=C, 3=D) strictly balanced:
+       A (0): Q3, Q7, Q11, Q15, Q19  -> 5 times
+       B (1): Q1, Q5, Q9, Q13, Q17   -> 5 times
+       C (2): Q4, Q8, Q12, Q16, Q20  -> 5 times
+       D (3): Q2, Q6, Q10, Q14, Q18  -> 5 times
+       No adjacent questions repeat the same answer letter!
+    ========================================================================== */
+    const quizData = [
+      // --- PART 1: COMPREHENSION (5) ---
+      {
+        id: 1,
+        category: "Comprehension",
+        question: "Why did nine major institutions—including BlackRock, Coinbase, and Strategy—form the Bitcoin Security Consortium?",
+        options: [
+          "To launch a centralized cryptocurrency that replaces Bitcoin on Wall Street",
+          "To fund, review, and test developers' post-quantum signature proposals",
+          "To restrict retail investors from withdrawing Bitcoin during overnight hours",
+          "To lobby regulators to ban quantum computing research worldwide"
+        ],
+        correct: 1, // B
+        explanation: "The consortium of nine major institutions stepped in to provide funding, peer review, and testing infrastructure so Bitcoin developers can finalize post-quantum security upgrades."
+      },
+      {
+        id: 2,
+        category: "Comprehension",
+        question: "What cryptographic system is being proposed to help protect Bitcoin against quantum threats?",
+        options: [
+          "A centralized password vault managed by the New York Stock Exchange",
+          "A new proof-of-stake consensus engine that eliminates Bitcoin mining",
+          "An automated smart-contract freeze that locks wallets every weekend",
+          "SPHINCS+ (referred to as \"shrinks\"), a hash-based signature scheme using SHA-256"
+        ],
+        correct: 3, // D
+        explanation: "Developers are evaluating SPHINCS+ (pronounced like 'shrinks' in the transcript), a stateless hash-based signature scheme built on SHA-256 hashing to resist quantum attacks."
+      },
+      {
+        id: 3,
+        category: "Comprehension",
+        question: "Why did Scott Melker name the Cloudflare CEO his \"Clown of the Day\"?",
+        options: [
+          "He posted vague, alarming claims that Bitcoin could be cracked without a quantum computer while offering no evidence",
+          "He accidentally deleted Cloudflare's entire Bitcoin mining treasury on a livestream",
+          "He announced that Cloudflare would block all traffic to the New York Stock Exchange",
+          "He refused to allow Bitcoin developers to use open-source encryption tools"
+        ],
+        correct: 0, // A
+        explanation: "Scott criticized the CEO for 'vague posting' and 'rage baiting'—claiming Bitcoin encryption could be broken without quantum computers while refusing to share any technical proof."
+      },
+      {
+        id: 4,
+        category: "Comprehension",
+        question: "Why did Bitcoin treasury companies like Smarter Web, Matador, and Ionic sell their Bitcoin holdings?",
+        options: [
+          "They believed Bitcoin's SHA-256 algorithm had already been permanently hacked",
+          "Federal law forced all public companies to sell their digital assets before Friday",
+          "To repay debts, avoid margin liquidation, or fund data center development",
+          "They wanted to convert all their reserves into physical gold bars"
+        ],
+        correct: 2, // C
+        explanation: "Several smaller digital-asset treasury firms unwound positions to pay down debt, stay clear of forced liquidation thresholds, or pivot capital into AI/data center infrastructure."
+      },
+      {
+        id: 5,
+        category: "Comprehension",
+        question: "Why does the New York Stock Exchange's parent company (ICE) want to accept USDC stablecoins as margin collateral?",
+        options: [
+          "Because the U.S. dollar is being replaced by stablecoins for all retail grocery purchases",
+          "Markets now trade 23/5 overnight while traditional banks are closed during off-hours margin calls",
+          "Because stablecoins guarantee a fixed 20% annual interest rate to clearinghouses",
+          "Because traditional wire transfers are no longer legal in New York State"
+        ],
+        correct: 1, // B
+        explanation: "With equities and futures moving toward 23-hour, 5-day-a-week trading, margin calls can happen at 3:00 a.m. when traditional banks are closed—making 24/7 programmable USDC ideal collateral."
+      },
+
+      // --- PART 2: VOCABULARY IN CONTEXT (5) ---
+      {
+        id: 6,
+        category: "Vocabulary",
+        question: "In the video, Scott says institutional backing \"catalyzed the entire Bitcoin developer community.\" What does \"catalyzed\" mean here?",
+        options: [
+          "Divided the developers into opposing political factions",
+          "Delayed the software release until the next decade",
+          "Replaced human programmers with automated trading bots",
+          "Sparked and accelerated rapid action or progress"
+        ],
+        correct: 3, // D
+        explanation: "In chemistry and everyday English, to 'catalyze' means to act as a catalyst—sparking, accelerating, or dramatically speeding up progress and action."
+      },
+      {
+        id: 7,
+        category: "Vocabulary",
+        question: "What does \"vague posting\" refer to in Scott's critique of tech executives on social media?",
+        options: [
+          "Hinting at terrifying secret threats without providing concrete facts or evidence",
+          "Publishing overly long academic papers filled with complex mathematical equations",
+          "Forgetting to include hashtags when promoting a new software product",
+          "Accidentally posting private company financial statements to a public feed"
+        ],
+        correct: 0, // A
+        explanation: "'Vague posting' is internet slang for making cryptic, dramatic, or ambiguous statements designed to attract attention without offering verifiable details."
+      },
+      {
+        id: 8,
+        category: "Vocabulary",
+        question: "Scott notes that the consortium members have a \"dramatic vested interest\" in Bitcoin succeeding. What is a \"vested interest\"?",
+        options: [
+          "A temporary curiosity that fades once news coverage stops",
+          "A legal obligation to donate profits to charitable foundations",
+          "A strong personal or financial stake in a specific outcome",
+          "A government tax penalty applied to high-frequency traders"
+        ],
+        correct: 2, // C
+        explanation: "Having a 'vested interest' means you stand to gain or lose financially or personally depending on the outcome, giving you a powerful incentive to protect it."
+      },
+      {
+        id: 9,
+        category: "Vocabulary",
+        question: "When Smarter Web nearly hit its \"liquidation threshold,\" what was about to happen?",
+        options: [
+          "The company was about to receive a bonus reward from its bank",
+          "Its lender would forcibly sell its pledged Bitcoin collateral to cover the loan",
+          "Its stock price would automatically double on the London Stock Exchange",
+          "All of its employees would be required to work remotely"
+        ],
+        correct: 1, // B
+        explanation: "In collateralized lending, a 'liquidation threshold' is the critical price level where the collateral value drops too low, triggering an automatic forced sale to repay the lender."
+      },
+      {
+        id: 10,
+        category: "Vocabulary",
+        question: "What does \"unwinding\" mean when describing Bitcoin treasury companies selling off their assets?",
+        options: [
+          "Taking a relaxing vacation after a profitable fiscal quarter",
+          "Encrypting sensitive hard drives before storing them in a vault",
+          "Issuing brand-new corporate bonds to double their crypto exposure",
+          "Gradually closing out or reversing leveraged financial positions"
+        ],
+        correct: 3, // D
+        explanation: "In finance, 'unwinding' a position means systematically closing out trades, selling assets, and paying off associated loans or leverage."
+      },
+
+      // --- PART 3: GRAMMAR & USAGE (5) ---
+      {
+        id: 11,
+        category: "Grammar",
+        question: "Complete the sentence from the host's commentary: \"Nine institutions ______ behind the Bitcoin developers' quantum plan earlier this year.\"",
+        options: [
+          "lined up",
+          "lining up",
+          "have line up",
+          "will lined up"
+        ],
+        correct: 0, // A
+        explanation: "The time marker 'earlier this year' refers to a completed past timeframe, requiring the simple past tense phrasal verb 'lined up'."
+      },
+      {
+        id: 12,
+        category: "Grammar",
+        question: "Choose the grammatically correct conditional sentence reflecting the video's message: \"If a margin call ______ at 3:00 a.m., traditional banks wouldn't be open to process a wire.\"",
+        options: [
+          "happens",
+          "will happen",
+          "happened",
+          "has happen"
+        ],
+        correct: 2, // C
+        explanation: "This is a Second Conditional sentence ('If + simple past, ... would + base verb') used to describe a hypothetical or unlikely scenario and its immediate consequence."
+      },
+      {
+        id: 13,
+        category: "Grammar",
+        question: "Which sentence correctly uses the passive voice to describe the proposal?",
+        options: [
+          "Drafts of the post-quantum signature scheme are reviewing by top developers.",
+          "Drafts of the post-quantum signature scheme are being reviewed by top developers.",
+          "Drafts of the post-quantum signature scheme been reviewed by top developers.",
+          "Drafts of the post-quantum signature scheme is being review by top developers."
+        ],
+        correct: 1, // B
+        explanation: "Present continuous passive requires 'are + being + past participle' ('are being reviewed') to agree with the plural subject 'Drafts'."
+      },
+      {
+        id: 14,
+        category: "Grammar",
+        question: "Identify the correct preposition: \"Strive bought 758 additional Bitcoin, putting them ahead ______ Twenty One and Metaplanet.\"",
+        options: [
+          "from",
+          "at",
+          "to",
+          "of"
+        ],
+        correct: 3, // D
+        explanation: "The fixed prepositional phrase in English is 'ahead of' (meaning in front of or surpassing someone in rank or position)."
+      },
+      {
+        id: 15,
+        category: "Grammar",
+        question: "Choose the correct verb form: \"Exchanges have already started ______ hundreds of thousands of coins into new addresses.\"",
+        options: [
+          "moving",
+          "moved",
+          "move",
+          "to moving"
+        ],
+        correct: 0, // A
+        explanation: "After the verb 'start', English takes either a gerund ('moving') or a full infinitive ('to move'). Only 'moving' is grammatically valid among the choices."
+      },
+
+      // --- PART 4: PRONUNCIATION & PHONETICS (5) ---
+      {
+        id: 16,
+        category: "Pronunciation",
+        question: "Which word from the video contains a silent letter?",
+        options: [
+          "quantum (/ˈkwɑːn.təm/)",
+          "margin (/ˈmɑːr.dʒɪn/)",
+          "debt (/dɛt/)",
+          "bank (/bæŋk/)"
+        ],
+        correct: 2, // C
+        explanation: "In 'debt' (/dɛt/), the letter 'b' is completely silent—just as in 'doubt' and 'subtle'."
+      },
+      {
+        id: 17,
+        category: "Pronunciation",
+        question: "In the word \"consortium\" (/kənˈsɔːr.ʃi.əm/ or /kənˈsɔːr.ti.əm/), which syllable carries the primary stress?",
+        options: [
+          "The first syllable: CON-sor-tium",
+          "The second syllable: con-SOR-tium",
+          "The third syllable: con-sor-TI-um",
+          "The fourth syllable: con-sor-ti-UM"
+        ],
+        correct: 1, // B
+        explanation: "Primary stress falls on the second syllable: con-SOR-tium (/kənˈsɔːr.ʃi.əm/), while the first syllable reduces to a weak schwa /kən/."
+      },
+      {
+        id: 18,
+        category: "Pronunciation",
+        question: "How is the \"-ed\" ending pronounced in the past tense verb \"backed\" (as in \"BlackRock backed the upgrade\")?",
+        options: [
+          "As a separate syllable /ɪd/ (back-ed)",
+          "As a voiced /d/ sound (/bækd/)",
+          "As a silent vowel (/bæk/)",
+          "As a voiceless /t/ sound (/bækt/)"
+        ],
+        correct: 3, // D
+        explanation: "Because the base verb 'back' ends in a voiceless consonant sound /k/, the '-ed' suffix assimilates into a voiceless /t/ sound: /bækt/."
+      },
+      {
+        id: 19,
+        category: "Pronunciation",
+        question: "Which pair of words from the transcript shares the same vowel sound in their stressed syllable?",
+        options: [
+          "\"threat\" (/θrɛt/) and \"debt\" (/dɛt/)",
+          "\"coin\" (/kɔɪn/) and \"cone\" (/koʊn/)",
+          "\"fund\" (/fʌnd/) and \"found\" (/faʊnd/)",
+          "\"vault\" (/vɔːlt/) and \"value\" (/ˈvæl.juː/)"
+        ],
+        correct: 0, // A
+        explanation: "Both 'threat' (/θrɛt/) and 'debt' (/dɛt/) contain the short front mid vowel /ɛ/ (the DRESS vowel), making them exact rhymes."
+      },
+      {
+        id: 20,
+        category: "Pronunciation",
+        question: "In the word \"threshold\" (/ˈθrɛʃ.hoʊld/), how are the initial letters \"th\" pronounced?",
+        options: [
+          "As a voiced dental fricative /ð/, like in \"this\"",
+          "As a hard alveolar stop /t/, like in \"tree\"",
+          "As a voiceless dental fricative /θ/, like in \"think\"",
+          "As a silent consonant cluster, like in \"hour\""
+        ],
+        correct: 2, // C
+        explanation: "The 'th' in 'threshold' is a voiceless dental fricative /θ/ (produced with airflow between the tongue and upper teeth, without vocal cord vibration), just like 'think' and 'three'."
+      }
+    ];
+
+    /* ==========================================================================
+       2. DATA: 12 KEY EXPRESSIONS WITH CUSTOM INLINE SVG ILLUSTRATIONS
+    ========================================================================== */
+    const expressionsData = [
+      {
+        num: 1,
+        phrase: "The plot thickens",
+        frenchPhrase: "L'intrigue se corse / La situation devient plus complexe",
+        definition: "Used when a situation suddenly becomes more complicated, mysterious, or interesting than it first appeared.",
+        example: "First the key vanished from the desk, and now the security camera footage from last night is missing—the plot thickens!",
+        frenchExample: "D'abord la clé a disparu du bureau, et maintenant les images de vidéosurveillance d'hier soir sont introuvables — l'intrigue se corse !",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <circle cx="65" cy="60" r="26" stroke="#F59E0B" stroke-width="3" fill="#1E293B"/>
+          <path d="M84 79 L106 101" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <path d="M58 54 C58 47, 72 47, 72 55 C72 60, 65 61, 65 66" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="65" cy="73" r="2" fill="#FBBF24"/>
+          <path d="M125 40 Q155 25 180 50 T215 45" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <path d="M125 75 Q155 95 180 68 T215 80" stroke="#F59E0B" stroke-width="2.5"/>
+          <circle cx="180" cy="59" r="5" fill="#F43F5E"/>
+        </svg>`
+      },
+      {
+        num: 2,
+        phrase: "To firm something up",
+        frenchPhrase: "Concrétiser / Finaliser / Consolider quelque chose",
+        definition: "To make a plan, agreement, date, or proposal more definite, solid, and official.",
+        example: "We tentatively agreed to meet in Lisbon next month, so let's call the hotel tonight to firm up our reservation.",
+        frenchExample: "Nous avons convenu provisoirement de nous retrouver à Lisbonne le mois prochain, alors appelons l'hôtel ce soir pour confirmer définitivement notre réservation.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <rect x="38" y="34" width="64" height="52" rx="8" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <path d="M110 60 H134" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M128 53 L136 60 L128 67" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="144" y="34" width="64" height="52" rx="8" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-width="3"/>
+          <path d="M164 60 L173 69 L190 50" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        num: 3,
+        phrase: "The silver lining",
+        frenchPhrase: "Le bon côté des choses / La lueur d'espoir",
+        definition: "A positive or hopeful aspect hidden inside an otherwise difficult, stressful, or disappointing situation.",
+        example: "Missing our morning train was frustrating, but the silver lining was discovering a fantastic little bakery near the station.",
+        frenchExample: "Rater notre train du matin était frustrant, mais le bon côté des choses a été de découvrir une fantastique petite boulangerie près de la gare.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <circle cx="148" cy="48" r="24" fill="#FBBF24"/>
+          <path d="M148 16 V22 M176 28 L171 33 M184 52 H178" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M78 82 H156 C168 82 176 73 176 62 C176 52 168 44 158 44 C155 32 144 24 131 24 C117 24 106 34 104 47 C90 48 78 58 78 72 Z" fill="#334155" stroke="#E2E8F0" stroke-width="2.5"/>
+        </svg>`
+      },
+      {
+        num: 4,
+        phrase: "To have a vested interest (in)",
+        frenchPhrase: "Avoir un intérêt direct / personnel à",
+        definition: "To have a strong personal or financial reason for wanting a particular plan or outcome to succeed.",
+        example: "The local bakery has a vested interest in the new pedestrian street project because foot traffic past their shop will double.",
+        frenchExample: "La boulangerie du quartier a un intérêt direct dans le projet de rue piétonne, car le passage devant sa boutique va doubler.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <circle cx="68" cy="45" r="14" fill="#38BDF8"/>
+          <path d="M44 86 C44 70, 92 70, 92 86" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" stroke-width="2.5"/>
+          <path d="M98 60 L142 60" stroke="#F59E0B" stroke-width="3" stroke-dasharray="4 3"/>
+          <polygon points="174,32 198,60 174,88 150,60" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B" stroke-width="3"/>
+          <circle cx="174" cy="60" r="6" fill="#FBBF24"/>
+        </svg>`
+      },
+      {
+        num: 5,
+        phrase: "To light a fire under someone",
+        frenchPhrase: "Pousser quelqu'un à agir vite / Mettre un coup d'accélérateur",
+        definition: "To motivate or pressure someone into acting quickly and urgently after a period of slow progress.",
+        example: "Seeing their main competitor launch a similar app finally lit a fire under the product team to finish their prototype.",
+        frenchExample: "Voir leur principal concurrent lancer une application similaire a finalement poussé l'équipe produit à terminer son prototype en urgence.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <path d="M120 20 L132 52 L108 52 Z" fill="#38BDF8"/>
+          <rect x="111" y="52" width="18" height="24" rx="3" fill="#E2E8F0"/>
+          <path d="M120 80 C110 92, 114 104, 120 108 C126 104, 130 92, 120 80 Z" fill="#F59E0B"/>
+          <path d="M120 86 C115 94, 117 101, 120 103 C123 101, 125 94, 120 86 Z" fill="#EF4444"/>
+          <path d="M72 72 L86 58 M168 72 L154 58" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        num: 6,
+        phrase: "To explain it like I'm five (ELI5)",
+        frenchPhrase: "Expliquer très simplement / Comme à un enfant de cinq ans",
+        definition: "To break down a complex, technical, or confusing topic into the simplest, clearest everyday terms.",
+        example: "I don't understand tax brackets at all—could you explain it like I'm five before I fill out these forms?",
+        frenchExample: "Je ne comprends rien aux tranches d'imposition — pourrais-tu m'expliquer cela très simplement avant que je remplisse ces formulaires ?",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <rect x="46" y="64" width="38" height="32" rx="6" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B" stroke-width="2.5"/>
+          <text x="65" y="85" text-anchor="middle" fill="#FBBF24" font-size="14" font-weight="bold">A</text>
+          <rect x="92" y="64" width="38" height="32" rx="6" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="2.5"/>
+          <text x="111" y="85" text-anchor="middle" fill="#38BDF8" font-size="14" font-weight="bold">B</text>
+          <rect x="69" y="28" width="38" height="32" rx="6" fill="#10B981" fill-opacity="0.25" stroke="#10B981" stroke-width="2.5"/>
+          <text x="88" y="49" text-anchor="middle" fill="#10B981" font-size="14" font-weight="bold">C</text>
+          <path d="M155 46 H195 M155 60 H185 M155 74 H190" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        num: 7,
+        phrase: "Rage baiting",
+        frenchPhrase: "Provocation gratuite pour susciter l'indignation",
+        definition: "Deliberately posting outrageous, misleading, or provocative remarks online just to make people angry and boost clicks.",
+        example: "Don't waste your energy arguing with that comment—the author is clearly rage baiting to get more engagement.",
+        frenchExample: "Ne perds pas ton énergie à débattre avec ce commentaire — l'auteur fait clairement de la provocation pour générer plus de réactions.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <path d="M120 16 V68 C120 82, 102 82, 102 70 C102 64, 108 60, 112 62" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+          <rect x="134" y="42" width="64" height="38" rx="10" fill="#EF4444" fill-opacity="0.2" stroke="#EF4444" stroke-width="2.5"/>
+          <path d="M154 53 L162 58 M178 53 L170 58" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M156 70 Q166 63 176 70" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        num: 8,
+        phrase: "A tale as old as time",
+        frenchPhrase: "Une histoire vieille comme le monde",
+        definition: "A classic, recurring human behavior or pattern that has happened repeatedly throughout history.",
+        example: "Ignoring routine car maintenance until the engine breaks down on a road trip is a tale as old as time.",
+        frenchExample: "Négliger l'entretien courant de sa voiture jusqu'à ce que le moteur tombe en panne sur la route est une histoire vieille comme le monde.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <path d="M88 26 H152 M88 94 H152" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M94 26 C94 52, 120 56, 120 60 C120 64, 94 68, 94 94" stroke="#E2E8F0" stroke-width="2.5"/>
+          <path d="M146 26 C146 52, 120 56, 120 60 C120 64, 146 68, 146 94" stroke="#E2E8F0" stroke-width="2.5"/>
+          <polygon points="104,88 136,88 120,72" fill="#FBBF24"/>
+        </svg>`
+      },
+      {
+        num: 9,
+        phrase: "To happen left and right",
+        frenchPhrase: "Se produire de tous côtés / À tour de bras",
+        definition: "To happen frequently, rapidly, and in many places at once.",
+        example: "Ever since remote work became popular, cozy neighborhood coffee shops have been opening left and right.",
+        frenchExample: "Depuis que le télétravail est devenu populaire, des cafés chaleureux ouvrent de tous côtés dans le quartier.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <circle cx="120" cy="60" r="10" fill="#F59E0B"/>
+          <path d="M100 60 H48 M58 50 L46 60 L58 70" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M140 60 H192 M182 50 L194 60 L182 70" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="72" cy="34" r="5" fill="#FBBF24"/>
+          <circle cx="168" cy="34" r="5" fill="#FBBF24"/>
+          <circle cx="72" cy="86" r="5" fill="#FBBF24"/>
+          <circle cx="168" cy="86" r="5" fill="#FBBF24"/>
+        </svg>`
+      },
+      {
+        num: 10,
+        phrase: "The haves and have-nots",
+        frenchPhrase: "Les nantis et les démunis / Ceux qui ont tout et ceux qui n'ont rien",
+        definition: "The sharp divide between people or organizations with abundant wealth/resources and those without.",
+        example: "Access to high-speed fiber internet is creating a noticeable gap between the haves and have-nots in rural towns.",
+        frenchExample: "L'accès à la fibre optique à très haut débit crée un fossé visible entre ceux qui en bénéficient et ceux qui en sont privés dans les zones rurales.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <line x1="120" y1="22" x2="120" y2="98" stroke="#64748B" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="44" y="42" width="52" height="44" rx="6" fill="#F59E0B" fill-opacity="0.25" stroke="#F59E0B" stroke-width="2.5"/>
+          <circle cx="70" cy="64" r="10" fill="#FBBF24"/>
+          <rect x="144" y="62" width="52" height="24" rx="6" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="160" y1="74" x2="180" y2="74" stroke="#94A3B8" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        num: 11,
+        phrase: "On the surface",
+        frenchPhrase: "En apparence / À première vue",
+        definition: "Looking only at outward appearances or initial impressions without examining deeper details.",
+        example: "On the surface, the apartment looked newly renovated, but a closer inspection revealed old plumbing behind the walls.",
+        frenchExample: "En apparence, l'appartement semblait fraîchement rénové, mais une inspection plus poussée a révélé une vieille plomberie derrière les murs.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <path d="M30 56 Q75 48 120 56 T210 56" stroke="#38BDF8" stroke-width="3"/>
+          <polygon points="120,26 144,56 96,56" fill="#E0F2FE"/>
+          <polygon points="96,56 144,56 164,98 76,98" fill="#0284C7" fill-opacity="0.35" stroke="#38BDF8" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        num: 12,
+        phrase: "To think something through",
+        frenchPhrase: "Bien réfléchir à quelque chose / Peser le pour et le contre",
+        definition: "To carefully consider all possible consequences, risks, and details before making a decision.",
+        example: "Quitting your job to open a restaurant sounds exciting, but make sure you think it through and calculate your startup costs.",
+        frenchExample: "Quitter ton emploi pour ouvrir un restaurant semble passionnant, mais assure-toi d'y réfléchir mûrement et de calculer tes coûts de démarrage.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-slate-900" fill="none">
+          <circle cx="80" cy="60" r="24" stroke="#A78BFA" stroke-width="2.5" fill="#A78BFA" fill-opacity="0.15"/>
+          <path d="M72 60 C72 52, 88 52, 88 60 C88 66, 76 66, 76 72" stroke="#C4B5FD" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M112 60 H148" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="3 3"/>
+          <circle cx="172" cy="56" r="16" fill="#FBBF24" fill-opacity="0.25" stroke="#FBBF24" stroke-width="2.5"/>
+          <path d="M166 76 H178" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       3. DATA: DIALOGUE INSPIRED BY THE VIDEO
+    ========================================================================== */
+    const dialogueData = [
+      {
+        speaker: "Maya",
+        role: "Fintech Analyst",
+        en: "Did you see the morning headlines? Nine major Wall Street firms just teamed up to fund Bitcoin's post-quantum security upgrade.",
+        fr: "As-tu vu les gros titres ce matin ? Neuf grandes institutions de Wall Street viennent de s'allier pour financer la mise à niveau de sécurité post-quantique du Bitcoin."
+      },
+      {
+        speaker: "Liam",
+        role: "Software Engineer",
+        en: "I did! Honestly, that really lit a fire under the core developers. Having serious funding helps them firm up the SPHINCS+ signature drafts much faster.",
+        fr: "Oui ! Honnêtement, cela a vraiment mis un coup d'accélérateur aux développeurs principaux. Avoir un financement sérieux les aide à finaliser les brouillons de signatures SPHINCS+ beaucoup plus vite."
+      },
+      {
+        speaker: "Maya",
+        role: "Fintech Analyst",
+        en: "Exactly. Those asset managers have a massive vested interest in keeping the network secure—they hold billions of dollars' worth of coins for their clients.",
+        fr: "Exactement. Ces gestionnaires d'actifs ont un intérêt financier énorme à maintenir le réseau sécurisé — ils détiennent des milliards de dollars de jetons pour leurs clients."
+      },
+      {
+        speaker: "Liam",
+        role: "Software Engineer",
+        en: "True, though on the surface, some tech CEOs on social media tried to scare everyone yesterday with vague claims that Bitcoin could be cracked overnight.",
+        fr: "C'est vrai, même si en apparence, certains PDG de la tech sur les réseaux sociaux ont essayé d'effrayer tout le monde hier avec des affirmations vagues selon lesquelles le Bitcoin pourrait être piraté du jour au lendemain."
+      },
+      {
+        speaker: "Maya",
+        role: "Fintech Analyst",
+        en: "Pure rage baiting for clicks! If you ask a cryptographer to explain it like I'm five, current encryption is still rock-solid—we just need to prepare years ahead for quantum machines.",
+        fr: "De la pure provocation pour générer des clics ! Si tu demandes à un cryptographe de l'expliquer très simplement, le chiffrement actuel reste ultra-solide — il faut simplement se préparer des années à l'avance aux ordinateurs quantiques."
+      },
+      {
+        speaker: "Liam",
+        role: "Software Engineer",
+        en: "Meanwhile, the plot thickens on the corporate side. Smaller Bitcoin treasury companies have been unwinding their positions left and right this week.",
+        fr: "Pendant ce temps, l'intrigue se corse du côté des entreprises. Les plus petites sociétés de trésorerie Bitcoin ont liquidé leurs positions de tous côtés cette semaine."
+      },
+      {
+        speaker: "Maya",
+        role: "Fintech Analyst",
+        en: "It's a tale as old as time in finance: taking on too much leverage during a rally and scrambling to sell when prices dip near a liquidation threshold.",
+        fr: "C'est une histoire vieille comme le monde en finance : prendre trop d'effet de levier pendant une hausse et se précipiter pour vendre lorsque les prix s'approchent d'un seuil de liquidation."
+      },
+      {
+        speaker: "Liam",
+        role: "Software Engineer",
+        en: "You can clearly see the haves and have-nots emerging now. Companies with clean balance sheets are buying the dip, while over-leveraged ones are paying off debt.",
+        fr: "On voit clairement émerger ceux qui ont les moyens et ceux qui n'en ont pas maintenant. Les entreprises aux bilans sains achètent la baisse, tandis que celles trop endettées remboursent leurs dettes."
+      },
+      {
+        speaker: "Maya",
+        role: "Fintech Analyst",
+        en: "And here is the silver lining for market infrastructure: because the NYSE is moving toward 23/5 trading, ICE wants to accept USDC stablecoins as overnight margin collateral.",
+        fr: "Et voici le bon côté des choses pour l'infrastructure de marché : comme le NYSE passe à un trading 23h/24 et 5j/7, ICE veut accepter les stablecoins USDC comme garantie de marge de nuit."
+      },
+      {
+        speaker: "Liam",
+        role: "Software Engineer",
+        en: "That makes complete sense. They clearly thought it through—when a margin call hits at 3:00 a.m. and banks are closed, programmable dollars settle in seconds.",
+        fr: "C'est tout à fait logique. Ils y ont clairement bien réfléchi — lorsqu'un appel de marge survient à 3 heures du matin et que les banques sont fermées, les dollars programmables se règlent en quelques secondes."
+      }
+    ];
+
+    /* ==========================================================================
+       4. QUIZ RENDERING & INTERACTION LOGIC
+    ========================================================================== */
+    const userAnswers = {}; // Tracks { questionId: selectedIndex }
+    let currentFilter = "all";
+
+    const optionLetters = ["A", "B", "C", "D"];
+
+    const categoryBadgeStyles = {
+      Comprehension: "bg-sky-100 text-sky-800 border-sky-200",
+      Vocabulary: "bg-amber-100 text-amber-800 border-amber-200",
+      Grammar: "bg-purple-100 text-purple-800 border-purple-200",
+      Pronunciation: "bg-emerald-100 text-emerald-800 border-emerald-200"
+    };
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      const filtered = currentFilter === "all"
+        ? quizData
+        : quizData.filter(q => q.category === currentFilter);
+
+      filtered.forEach((q) => {
+        const answeredIdx = userAnswers[q.id];
+        const isAnswered = answeredIdx !== undefined;
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 transition hover:shadow-md";
+        card.id = `question-card-${q.id}`;
+
+        // Top row: Question number + category badge
+        const headerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Question ${q.id} of 20</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${categoryBadgeStyles[q.category]}">
+              ${q.category}
+            </span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-5">
+            ${q.question}
+          </h3>
+        `;
+
+        // 4 Choices
+        const optionsHTML = q.options.map((optText, idx) => {
+          let btnClasses = "border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-800";
+          let badgeClasses = "bg-white text-slate-700 border-slate-300";
+          let statusIcon = "";
+
+          if (isAnswered) {
+            if (idx === q.correct) {
+              btnClasses = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500";
+              badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 flex items-center gap-1">✓ Correct</span>`;
+            } else if (idx === answeredIdx) {
+              btnClasses = "border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+              badgeClasses = "bg-rose-600 text-white border-rose-600";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 flex items-center gap-1">✕ Your choice</span>`;
+            } else {
+              btnClasses = "border-slate-200 bg-slate-50/40 text-slate-400 opacity-75";
+              badgeClasses = "bg-slate-100 text-slate-400 border-slate-200";
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              ${isAnswered ? "disabled" : ""}
+              onclick="handleOptionClick(${q.id}, ${idx})"
+              class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-center gap-3.5 ${btnClasses} ${isAnswered ? "cursor-default" : "cursor-pointer"}">
+              <span class="w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-extrabold ${badgeClasses}">
+                ${optionLetters[idx]}
+              </span>
+              <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join("");
+
+        // Explanation box (shown immediately after selection)
+        let explanationHTML = "";
+        if (isAnswered) {
+          const isRight = answeredIdx === q.correct;
+          explanationHTML = `
+            <div class="mt-5 p-4 rounded-xl border ${isRight ? "bg-emerald-50/90 border-emerald-200 text-emerald-950" : "bg-amber-50/90 border-amber-200 text-slate-900"} animate-fadeIn">
+              <div class="flex items-center gap-2 font-bold text-sm mb-1 ${isRight ? "text-emerald-800" : "text-rose-700"}">
+                <span>${isRight ? "✓ Spot on!" : `✕ Incorrect — Correct Answer: ${optionLetters[q.correct]}`}</span>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                ${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          ${headerHTML}
+          <div class="space-y-2.5">${optionsHTML}</div>
+          ${explanationHTML}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleOptionClick(questionId, optionIndex) {
+      if (userAnswers[questionId] !== undefined) return;
+      userAnswers[questionId] = optionIndex;
+      updateScoreUI();
+      renderQuiz();
+    }
+
+    function updateScoreUI() {
+      const answeredIds = Object.keys(userAnswers);
+      const totalAnswered = answeredIds.length;
+      let score = 0;
+
+      answeredIds.forEach(idStr => {
+        const q = quizData.find(item => item.id === Number(idStr));
+        if (q && userAnswers[idStr] === q.correct) {
+          score++;
+        }
+      });
+
+      document.getElementById("live-score").textContent = `${score} / 20`;
+      document.getElementById("answered-count").textContent = `(${totalAnswered} answered)`;
+      document.getElementById("quiz-progress-bar").style.width = `${(totalAnswered / 20) * 100}%`;
+
+      const summaryBanner = document.getElementById("quiz-summary-banner");
+      if (totalAnswered === 20) {
+        summaryBanner.classList.remove("hidden");
+        document.getElementById("summary-headline").textContent = `Quiz Completed! Your Final Score: ${score} / 20 (${Math.round((score / 20) * 100)}%)`;
+        let feedback = "Outstanding command of fintech English and phonetics!";
+        if (score < 12) feedback = "Good effort! Review the explanations above and try again to boost your score.";
+        else if (score < 17) feedback = "Solid performance! Check the few tricky items above to reach mastery.";
+        document.getElementById("summary-subtext").textContent = feedback;
+      } else {
+        summaryBanner.classList.add("hidden");
+      }
+    }
+
+    function resetQuiz() {
+      for (const key in userAnswers) {
+        delete userAnswers[key];
+      }
+      updateScoreUI();
+      renderQuiz();
+      showToast("Quiz reset! All 20 questions are ready.");
+    }
+
+    document.getElementById("reset-quiz-btn").addEventListener("click", resetQuiz);
+
+    // Category filter buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-slate-900", "text-white");
+          b.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
+        });
+        btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-200");
+        btn.classList.add("bg-slate-900", "text-white");
+        currentFilter = btn.getAttribute("data-filter");
+        renderQuiz();
+      });
+    });
+
+    /* ==========================================================================
+       5. 12 EXPRESSIONS RENDERING & FRENCH TRANSLATION TOGGLES
+    ========================================================================== */
+    let allExpressionsTranslated = false;
+
+    function renderExpressions() {
+      const grid = document.getElementById("expressions-grid");
+      grid.innerHTML = "";
+
+      expressionsData.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between hover:shadow-md transition";
+
+        card.innerHTML = `
+          <div>
+            <!-- Custom SVG Illustration -->
+            <div class="mb-4 overflow-hidden rounded-xl border border-slate-200/80">
+              ${item.svg}
+            </div>
+
+            <!-- Number & Expression -->
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="text-lg font-extrabold text-slate-900 leading-snug">
+                <span class="text-amber-600 mr-1">${item.num}.</span> "${item.phrase}"
+              </h3>
+            </div>
+
+            <!-- English Definition -->
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              ${item.definition}
+            </p>
+
+            <!-- Everyday Concrete Example -->
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 mb-4">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Everyday Example</span>
+              <p class="text-xs sm:text-sm text-slate-800 italic leading-relaxed">
+                "${item.example}"
+              </p>
+            </div>
+
+            <!-- Collapsible French Translation Box -->
+            <div id="expr-fr-${item.num}" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-slate-900 animate-fadeIn">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">French Translation</span>
+              <p class="text-xs sm:text-sm font-bold text-slate-900 mb-1.5">→ ${item.frenchPhrase}</p>
+              <p class="text-xs text-slate-700 italic leading-relaxed">« ${item.frenchExample} »</p>
+            </div>
+          </div>
+
+          <!-- Individual French Translation Toggle Button -->
+          <button
+            type="button"
+            id="expr-btn-${item.num}"
+            onclick="toggleSingleExpression(${item.num})"
+            class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition cursor-pointer">
+            Show French Translation
+          </button>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleSingleExpression(num) {
+      const box = document.getElementById(`expr-fr-${num}`);
+      const btn = document.getElementById(`expr-btn-${num}`);
+      const isHidden = box.classList.contains("hidden");
+
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.textContent = "Hide French Translation";
+        btn.classList.add("bg-amber-100", "border-amber-300");
+      } else {
+        box.classList.add("hidden");
+        btn.textContent = "Show French Translation";
+        btn.classList.remove("bg-amber-100", "border-amber-300");
+      }
+    }
+
+    document.getElementById("toggle-all-expressions-btn").addEventListener("click", (e) => {
+      allExpressionsTranslated = !allExpressionsTranslated;
+      expressionsData.forEach(item => {
+        const box = document.getElementById(`expr-fr-${item.num}`);
+        const btn = document.getElementById(`expr-btn-${item.num}`);
+        if (allExpressionsTranslated) {
+          box.classList.remove("hidden");
+          btn.textContent = "Hide French Translation";
+          btn.classList.add("bg-amber-100", "border-amber-300");
+        } else {
+          box.classList.add("hidden");
+          btn.textContent = "Show French Translation";
+          btn.classList.remove("bg-amber-100", "border-amber-300");
+        }
+      });
+      e.target.textContent = allExpressionsTranslated
+        ? "Hide All French Translations"
+        : "Show All French Translations";
+    });
+
+    /* ==========================================================================
+       6. DIALOGUE RENDERING, TRANSLATIONS & WEB SPEECH AUDIO
+    ========================================================================== */
+    let allDialogueTranslated = false;
+    let isSpeaking = false;
+
+    function renderDialogue() {
+      const container = document.getElementById("dialogue-container");
+      container.innerHTML = "";
+
+      dialogueData.forEach((turn, idx) => {
+        const isMaya = turn.speaker === "Maya";
+        const row = document.createElement("div");
+        row.className = `p-4 sm:p-5 rounded-2xl bg-white border ${isMaya ? "border-amber-200/80" : "border-sky-200/80"} shadow-xs transition`;
+
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${isMaya ? "bg-amber-500 text-slate-950" : "bg-sky-600 text-white"}">
+                ${turn.speaker[0]}
+              </span>
+              <div>
+                <span class="font-bold text-sm text-slate-900">${turn.speaker}</span>
+                <span class="text-xs text-slate-400 ml-1.5">• ${turn.role}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="dlg-btn-${idx}"
+              onclick="toggleSingleDialogue(${idx})"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+              Show French Translation
+            </button>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed pl-0 sm:pl-10">
+            ${turn.en}
+          </p>
+
+          <div id="dlg-fr-${idx}" class="hidden mt-3 sm:ml-10 p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs sm:text-sm text-slate-800 italic animate-fadeIn">
+            ${turn.fr}
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    function toggleSingleDialogue(idx) {
+      const box = document.getElementById(`dlg-fr-${idx}`);
+      const btn = document.getElementById(`dlg-btn-${idx}`);
+      const isHidden = box.classList.contains("hidden");
+
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.textContent = "Hide French Translation";
+        btn.classList.add("bg-amber-100", "border-amber-300", "text-slate-900");
+      } else {
+        box.classList.add("hidden");
+        btn.textContent = "Show French Translation";
+        btn.classList.remove("bg-amber-100", "border-amber-300", "text-slate-900");
+      }
+    }
+
+    document.getElementById("toggle-all-dialogue-btn").addEventListener("click", (e) => {
+      allDialogueTranslated = !allDialogueTranslated;
+      dialogueData.forEach((_, idx) => {
+        const box = document.getElementById(`dlg-fr-${idx}`);
+        const btn = document.getElementById(`dlg-btn-${idx}`);
+        if (allDialogueTranslated) {
+          box.classList.remove("hidden");
+          btn.textContent = "Hide French Translation";
+          btn.classList.add("bg-amber-100", "border-amber-300", "text-slate-900");
+        } else {
+          box.classList.add("hidden");
+          btn.textContent = "Show French Translation";
+          btn.classList.remove("bg-amber-100", "border-amber-300", "text-slate-900");
+        }
+      });
+      e.target.textContent = allDialogueTranslated
+        ? "Hide All French Translations"
+        : "Show All French Translations";
+    });
+
+    // Web Speech API Audio Playback for Dialogue
+    document.getElementById("listen-dialogue-btn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.");
+        return;
+      }
+
+      const label = document.getElementById("listen-btn-label");
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        label.textContent = "Listen to Dialogue";
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      isSpeaking = true;
+      label.textContent = "Stop Audio";
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoices = voices.filter(v => v.lang.startsWith("en"));
+
+      dialogueData.forEach((turn, idx) => {
+        const utterance = new SpeechSynthesisUtterance(`${turn.speaker}: ${turn.en}`);
+        utterance.lang = "en-US";
+        utterance.rate = 0.98;
+        // Differentiate pitch slightly for Maya vs Liam
+        utterance.pitch = turn.speaker === "Maya" ? 1.12 : 0.92;
+        if (enVoices.length > 1) {
+          utterance.voice = turn.speaker === "Maya" ? enVoices[0] : enVoices[1];
+        }
+        if (idx === dialogueData.length - 1) {
+          utterance.onend = () => {
+            isSpeaking = false;
+            label.textContent = "Listen to Dialogue";
+          };
+        }
+        window.speechSynthesis.speak(utterance);
+      });
+    });
+
+    /* ==========================================================================
+       7. TOAST HELPER & INITIALIZATION
+    ========================================================================== */
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3000);
+    }
+
+    // Initialize all sections on load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderQuiz();
+      renderExpressions();
+      renderDialogue();
+    });
+  </script>
+</body>
+</html>

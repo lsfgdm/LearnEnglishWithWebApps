@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>But How Does Bitcoin Actually Work? — 3Blue1Brown Interactive Lesson</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#0b1120',
+            surface: '#111827',
+            elevated: '#182234',
+            stroke: '#1f2937',
+            amberAccent: '#f59e0b',
+            cyanAccent: '#38bdf8',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    .option-btn {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- =======================================================================
+       STICKY TOP NAVIGATION & LIVE QUIZ SCORE BAR
+  ======================================================================== -->
+  <nav class="sticky top-0 z-50 bg-[#0b1120]/95 backdrop-blur-md border-b border-[#1f2937] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2.5 gap-2.5">
+        <!-- Navigation Links -->
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <a href="#video-section" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#111827] text-cyan-300 border border-[#1f2937] hover:border-cyan-400/50 transition">
+            Video Lesson
+          </a>
+          <a href="#quiz-section" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
+            20-Question Quiz
+          </a>
+          <a href="#expressions-section" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#111827] text-slate-200 border border-[#1f2937] hover:border-amber-400/50 transition">
+            12 Key Expressions
+          </a>
+          <a href="#dialogue-section" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#111827] text-slate-200 border border-[#1f2937] hover:border-cyan-400/50 transition">
+            Dialogue Practice
+          </a>
+        </div>
+
+        <!-- Live Score, Mini Progress & Reset Button -->
+        <div class="flex items-center justify-between md:justify-end gap-3 bg-[#111827] px-3.5 py-1.5 rounded-xl border border-[#1f2937]">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30" id="live-score">
+              Score: 0 / 20
+            </span>
+            <div class="w-20 sm:w-24 bg-slate-800 rounded-full h-2 overflow-hidden">
+              <div id="nav-progress-bar" class="bg-cyan-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="answered-count" class="text-[11px] text-slate-400 hidden sm:inline">(0/20)</span>
+          </div>
+          <button
+            id="reset-quiz-btn"
+            type="button"
+            class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            Reset Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       MAIN HEADER & EMBEDDED 3BLUE1BROWN VIDEO LESSON
+  ======================================================================== -->
+  <header id="video-section" class="scroll-mt-20 relative overflow-hidden border-b border-[#1f2937] bg-gradient-to-b from-[#0f172a] via-[#0b1120] to-[#0b1120]">
+    <!-- Subtle geometric background glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[260px] rounded-full bg-cyan-500/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            3Blue1Brown • Cryptographic Foundations
+          </span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#111827] text-amber-300 border border-[#1f2937]">
+            SHA-256 • Digital Signatures • Proof of Work
+          </span>
+        </div>
+        <span class="text-xs font-semibold text-slate-400 bg-[#111827] px-3 py-1 rounded-full border border-[#1f2937]">
+          English Learning Module (B2–C1)
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
+        But How Does <span class="text-amber-400">Bitcoin</span> <span class="text-cyan-400">Actually Work?</span>
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed mb-8">
+        Explore Grant Sanderson's visual breakdown of shared ledgers, public-key signatures, cryptographic hash functions, and decentralized consensus—then master the vocabulary, grammar, pronunciation, and idioms below.
+      </p>
+
+      <!-- Responsive 16:9 Embedded YouTube Video -->
+      <div class="relative w-full max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-[#1f2937] bg-black ring-1 ring-cyan-500/20">
+        <div class="relative pt-[56.25%]">
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/bBC-nXj3Ng4"
+            title="But how does bitcoin actually work? — 3Blue1Brown"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN CONTENT CONTAINER
+  ======================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <!-- =====================================================================
+         SECTION 1: INTERACTIVE 20-QUESTION QUIZ
+    ====================================================================== -->
+    <section id="quiz-section" class="scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-cyan-400 mb-1">Section 01 • Interactive Assessment</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">20-Question Mastery Quiz</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-1">
+            Select an answer for each question to reveal immediate feedback, highlight the correct option, and read a concise explanation.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-1.5" id="category-filters">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer">
+            All (20)
+          </button>
+          <button type="button" data-filter="Comprehension" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1f2937] hover:border-cyan-400/50 transition cursor-pointer">
+            Comprehension (5)
+          </button>
+          <button type="button" data-filter="Vocabulary" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1f2937] hover:border-amber-400/50 transition cursor-pointer">
+            Vocabulary (5)
+          </button>
+          <button type="button" data-filter="Grammar" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1f2937] hover:border-purple-400/50 transition cursor-pointer">
+            Grammar (5)
+          </button>
+          <button type="button" data-filter="Pronunciation" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1f2937] hover:border-emerald-400/50 transition cursor-pointer">
+            Pronunciation (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- Full-Width Quiz Progress Bar -->
+      <div class="w-full bg-[#111827] border border-[#1f2937] rounded-full h-3 mb-8 overflow-hidden p-0.5">
+        <div id="quiz-progress-bar" class="bg-gradient-to-r from-cyan-400 to-amber-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Questions List -->
+      <div id="quiz-container" class="space-y-6"></div>
+
+      <!-- Final Completion Summary Banner -->
+      <div id="quiz-summary-banner" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#111827] via-[#162033] to-[#111827] border border-cyan-500/40 shadow-2xl animate-fadeIn">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Assessment Complete</span>
+            <h3 id="summary-headline" class="text-2xl font-extrabold text-white mt-1">Final Score: 0 / 20</h3>
+            <p id="summary-subtext" class="text-slate-300 text-sm mt-1">Review the explanations above or reset the quiz to practice again.</p>
+          </div>
+          <button
+            type="button"
+            onclick="resetQuiz()"
+            class="px-5 py-3 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition cursor-pointer">
+            Reset &amp; Retake Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: 12 KEY EXPRESSIONS WITH SVG ILLUSTRATIONS & FR TOGGLES
+    ====================================================================== -->
+    <section id="expressions-section" class="scroll-mt-24 pt-10 border-t border-[#1f2937]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">Section 02 • Idioms &amp; Phrasal Verbs</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">12 Key Expressions from the Video</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-1">
+            Each card features a custom vector diagram, an everyday real-life example, and a toggle button for the French translation.
+          </p>
+        </div>
+
+        <button
+          id="toggle-all-expressions-btn"
+          type="button"
+          class="self-start md:self-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#111827] hover:bg-slate-800 text-amber-400 border border-amber-500/40 shadow transition cursor-pointer">
+          Toggle All Translations
+        </button>
+      </div>
+
+      <!-- 12 Expressions Responsive Grid -->
+      <div id="expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: DIALOGUE PRACTICE WITH AUDIO & FRENCH TOGGLES
+    ====================================================================== -->
+    <section id="dialogue-section" class="scroll-mt-24 pt-10 border-t border-[#1f2937]">
+      <div class="bg-[#111827] rounded-3xl border border-[#1f2937] shadow-2xl overflow-hidden">
+        <!-- Dialogue Header -->
+        <div class="bg-gradient-to-r from-[#0f172a] via-[#131d31] to-[#0f172a] p-6 sm:p-8 border-b border-[#1f2937]">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-cyan-400 mb-1">Section 03 • Real-World Conversation</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Weekend Trip Ledger &amp; Crypto Math</h2>
+              <p class="text-slate-300 text-sm mt-2 max-w-2xl leading-relaxed">
+                <strong class="text-white">Scenario:</strong> Two friends, <span class="text-amber-400 font-semibold">Maya</span> and <span class="text-cyan-400 font-semibold">Liam</span>, settle their shared expenses after a weekend cabin trip and compare their group tab to Bitcoin's decentralized ledger.
+              </p>
+            </div>
+
+            <!-- Audio & Master Translation Controls -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="listen-dialogue-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <span id="listen-btn-label">Listen to Dialogue</span>
+              </button>
+
+              <button
+                id="toggle-all-dialogue-btn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#182234] hover:bg-slate-800 text-amber-400 border border-amber-500/40 transition cursor-pointer">
+                Show Full French Translation
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dialogue Lines Container -->
+        <div id="dialogue-container" class="p-4 sm:p-8 space-y-4 bg-[#0b1120]/60"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#080d19] text-slate-400 py-8 mt-16 border-t border-[#1f2937]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>Interactive ESL &amp; Cryptographic Literacy Module • Based on 3Blue1Brown ("But how does bitcoin actually work?")</p>
+      <a href="#video-section" class="text-cyan-400 hover:text-cyan-300 font-semibold">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Toast Box -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#111827] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-2xl border border-cyan-500/40 animate-fadeIn"></div>
+
+  <script>
+    /* ==========================================================================
+       1. QUIZ DATA (20 QUESTIONS)
+       Strict Anti-Guessing Distribution:
+       Sequence of correct indices:
+       Q1: 1 (B)   Q6: 0 (A)   Q11: 3 (D)   Q16: 3 (D)
+       Q2: 3 (D)   Q7: 3 (D)   Q12: 2 (C)   Q17: 0 (A)
+       Q3: 0 (A)   Q8: 2 (C)   Q13: 1 (B)   Q18: 2 (C)
+       Q4: 2 (C)   Q9: 0 (A)   Q14: 0 (A)   Q19: 1 (B)
+       Q5: 1 (B)   Q10: 1 (B)  Q15: 2 (C)   Q20: 3 (D)
+
+       Count check:
+       A (0): Q3, Q6, Q9, Q14, Q17  -> 5 questions
+       B (1): Q1, Q5, Q10, Q13, Q19 -> 5 questions
+       C (2): Q4, Q8, Q12, Q15, Q18 -> 5 questions
+       D (3): Q2, Q7, Q11, Q16, Q20 -> 5 questions
+       Adjacent check: B-D-A-C-B-A-D-C-A-B-D-C-B-A-C-D-A-C-B-D (Zero consecutive repeats!)
+    ========================================================================== */
+    const quizData = [
+      // --- CATEGORY 1: COMPREHENSION (5) ---
+      {
+        id: 1,
+        category: "Comprehension",
+        question: "How do digital signatures prevent someone from simply copying an existing signed transaction line onto the ledger multiple times?",
+        options: [
+          "By requiring every user to visit a local bank branch to verify paper receipts",
+          "By including a unique ID with every transaction so each requires a distinct signature",
+          "By automatically deleting all transactions from the ledger every 24 hours",
+          "By encrypting the entire ledger with a single master password shared by everyone"
+        ],
+        correct: 1, // B
+        explanation: "Because a digital signature depends on the exact message content, attaching a unique transaction ID to every payment makes every signature completely distinct and prevents replay copying."
+      },
+      {
+        id: 2,
+        category: "Comprehension",
+        question: "Why do Ledger Dollars eliminate the need to settle up in physical cash at the end of every month?",
+        options: [
+          "Because a central government guarantees unlimited overdraft loans for every user",
+          "Because all Ledger Dollars automatically convert into physical gold bars each Friday",
+          "Because users are only allowed to send money to family members on the same network",
+          "Because the protocol rejects any transaction where someone spends more than they have previously received on the ledger"
+        ],
+        correct: 3, // D
+        explanation: "By enforcing a strict rule that prevents anyone from spending beyond their incoming ledger balance, the ledger itself becomes self-contained money without needing cash settlement."
+      },
+      {
+        id: 3,
+        category: "Comprehension",
+        question: "How does a recipient verify that someone put massive computational effort into a list of transactions using SHA-256?",
+        options: [
+          "By checking that adding a special number makes the output hash start with a long string of leading zeros",
+          "By counting the exact number of vowels in the sender's public cryptographic key",
+          "By asking a committee of commercial banks to stamp the block with a digital seal",
+          "By measuring the electricity bill of every computer connected to the internet"
+        ],
+        correct: 0, // A
+        explanation: "Since SHA-256 outputs look random, finding a nonce that produces a hash starting with many leading zeros requires billions of guesses—yet anyone can verify that single hash instantly."
+      },
+      {
+        id: 4,
+        category: "Comprehension",
+        question: "When a user receives two competing blockchains with conflicting transaction histories, which one does the protocol dictate they trust?",
+        options: [
+          "The chain created earliest in the morning according to Greenwich Mean Time",
+          "The chain containing the fewest total transactions to keep storage light",
+          "The longest chain, because it has the most computational work invested in it",
+          "The chain signed by the creator of Bitcoin, Satoshi Nakamoto"
+        ],
+        correct: 2, // C
+        explanation: "Following the longest chain (the one with the most cumulative proof-of-work) ensures decentralized consensus without relying on any central authority."
+      },
+      {
+        id: 5,
+        category: "Comprehension",
+        question: "Why will there never be more than 21 million Bitcoins created through mining?",
+        options: [
+          "Because international banking laws prohibit computers from counting past 21 million",
+          "Because the block reward gets cut in half every 210,000 blocks, forming a geometric series that caps out at 21 million",
+          "Because SHA-256 hashes stop working once 21 million blocks have been mined",
+          "Because miners permanently delete one old Bitcoin every time a new block is discovered"
+        ],
+        correct: 1, // B
+        explanation: "Starting at 50 BTC per block and halving every 210,000 blocks creates a converging geometric series (50 + 25 + 12.5 + ...) whose total sum approaches 21 million."
+      },
+
+      // --- CATEGORY 2: VOCABULARY (5) ---
+      {
+        id: 6,
+        category: "Vocabulary",
+        question: "In the video, Grant explains how cryptography helps \"circumvent the need for trust.\" What does \"circumvent\" mean?",
+        options: [
+          "To find a clever way around an obstacle or requirement",
+          "To build a permanent legal contract between two banks",
+          "To double the amount of money stored in an account",
+          "To publicly broadcast private passwords to strangers"
+        ],
+        correct: 0, // A
+        explanation: "'Circumvent' means to bypass or find a smart way around a difficulty, rule, or requirement—in this case, replacing interpersonal trust with mathematical verification."
+      },
+      {
+        id: 7,
+        category: "Vocabulary",
+        question: "Why does the narrator state it should be \"infeasible\" for anyone else to forge a digital signature?",
+        options: [
+          "It is mildly impolite according to internet etiquette",
+          "It is slightly slower than writing a signature with a fountain pen",
+          "It is allowed only on weekends when banks are closed",
+          "It is practically impossible to accomplish given realistic time and computing power"
+        ],
+        correct: 3, // D
+        explanation: "'Infeasible' describes something so astronomically difficult or resource-intensive (like guessing a 256-bit private key) that it cannot realistically be done."
+      },
+      {
+        id: 8,
+        category: "Vocabulary",
+        question: "In the example where Charlie \"racks up thousands of dollars in debt,\" what does the phrasal verb \"rack up\" mean?",
+        options: [
+          "To immediately pay off all outstanding bills in cash",
+          "To hide financial records inside a locked filing cabinet",
+          "To gradually accumulate a large amount of something, such as debt or points",
+          "To divide a restaurant bill equally among close friends"
+        ],
+        correct: 2, // C
+        explanation: "'Rack up' means to steadily accumulate a high total over time—commonly used with debts, expenses, points, or wins."
+      },
+      {
+        id: 9,
+        category: "Vocabulary",
+        question: "When the narrator mentions knowing what happens \"under the hood\" when you swipe a credit card, what does this idiom refer to?",
+        options: [
+          "The hidden internal mechanisms or workings behind how something operates",
+          "The physical plastic material used to manufacture payment cards",
+          "The weather conditions outside a local bank branch",
+          "The secret PIN number printed on the back of a receipt"
+        ],
+        correct: 0, // A
+        explanation: "Borrowed from looking beneath a car's hood to inspect the engine, 'under the hood' refers to the underlying technical or internal processes of a system."
+      },
+      {
+        id: 10,
+        category: "Vocabulary",
+        question: "In the video, a miner adds a special transaction in which she gets 10 Ledger Dollars \"out of thin air.\" What does \"out of thin air\" mean?",
+        options: [
+          "Transferred directly from a high-altitude satellite network",
+          "Appearing suddenly from nothing, without coming from an existing source",
+          "Borrowed at a very high interest rate from a commercial bank",
+          "Earned by selling physical gold coins on an exchange"
+        ],
+        correct: 1, // B
+        explanation: "'Out of thin air' means appearing seemingly from nowhere or created from nothing—describing how block rewards mint brand-new coins rather than transferring them from another user."
+      },
+
+      // --- CATEGORY 3: GRAMMAR (5) ---
+      {
+        id: 11,
+        category: "Grammar",
+        question: "Complete this Second Conditional sentence from the video: \"If everyone in the world ______ this ledger, you could live your whole life without physical cash.\"",
+        options: [
+          "uses",
+          "will use",
+          "has used",
+          "used"
+        ],
+        correct: 3, // D
+        explanation: "The Second Conditional ('If + simple past, ... could/would + base verb') expresses a hypothetical scenario; therefore, the past simple 'used' is required."
+      },
+      {
+        id: 12,
+        category: "Grammar",
+        question: "Choose the correct verb to complete the sentence: \"How are we supposed to trust that all of these transactions ______ what the sender meant them to be?\"",
+        options: [
+          "is",
+          "was",
+          "are",
+          "has been"
+        ],
+        correct: 2, // C
+        explanation: "The subject of the relative clause is the plural noun phrase 'all of these transactions', which requires the plural verb 'are'."
+      },
+      {
+        id: 13,
+        category: "Grammar",
+        question: "Complete the protocol rule from the video: \"Make it so that a block ______ to contain the hash of the previous block at its header.\"",
+        options: [
+          "have",
+          "has",
+          "having",
+          "had been"
+        ],
+        correct: 1, // B
+        explanation: "The singular subject 'a block' in the present tense takes the third-person singular form 'has' ('has to contain')."
+      },
+      {
+        id: 14,
+        category: "Grammar",
+        question: "Select the correct Present Perfect Continuous form: \"Everyone maintains their own copy while the rest of the miners ______ on the main chain.\"",
+        options: [
+          "have been working",
+          "has been working",
+          "was working",
+          "been worked"
+        ],
+        correct: 0, // A
+        explanation: "'The rest of the miners' is plural and describes an ongoing action started in the past and continuing into the present, requiring 'have been working'."
+      },
+      {
+        id: 15,
+        category: "Grammar",
+        question: "Complete the double comparative structure: \"As more miners join the network, the cryptographic challenge gets ______.\"",
+        options: [
+          "more hard and hard",
+          "hardest and hardest",
+          "harder and harder",
+          "hardly and hardly"
+        ],
+        correct: 2, // C
+        explanation: "To show continuous increase in degree for a one-syllable adjective like 'hard', English repeats the '-er' comparative form: 'harder and harder'."
+      },
+
+      // --- CATEGORY 4: PRONUNCIATION (5) ---
+      {
+        id: 16,
+        category: "Pronunciation",
+        question: "In the phrase \"racks up thousands of dollars in debt,\" which letter in the word \"debt\" is completely silent?",
+        options: [
+          "The letter 'd'",
+          "The letter 'e'",
+          "The letter 't'",
+          "The letter 'b'"
+        ],
+        correct: 3, // D
+        explanation: "'Debt' is pronounced /dɛt/—the 'b' is completely silent, just as in 'doubt' and 'subtle'."
+      },
+      {
+        id: 17,
+        category: "Pronunciation",
+        question: "Where does the primary word stress fall in the noun \"cryptography\" (/krɪpˈtɒɡ.rə.fi/)?",
+        options: [
+          "On the second syllable: cryp-TOG-ra-phy",
+          "On the first syllable: CRYP-tog-ra-phy",
+          "On the third syllable: cryp-tog-RA-phy",
+          "On the fourth syllable: cryp-tog-ra-PHY"
+        ],
+        correct: 0, // A
+        explanation: "Words ending in '-graphy' consistently place primary stress on the syllable immediately preceding the suffix: cryp-TOG-ra-phy."
+      },
+      {
+        id: 18,
+        category: "Pronunciation",
+        question: "In the term \"communal ledger,\" which phonetic sound corresponds to the \"dg\" in \"ledger\" (/ˈlɛdʒ.ər/)?",
+        options: [
+          "A hard /ɡ/ sound, like in \"go\"",
+          "A voiceless /ʃ/ sound, like in \"ship\"",
+          "A voiced /dʒ/ sound, identical to the 'j' in \"judge\"",
+          "A silent consonant cluster, like in \"knight\""
+        ],
+        correct: 2, // C
+        explanation: "The spelling 'dg' after a short vowel represents the voiced postalveolar affricate /dʒ/, matching the 'j' and 'dg' in 'judge'."
+      },
+      {
+        id: 19,
+        category: "Pronunciation",
+        question: "In the video's phrase \"follow through and settle up,\" which English word rhymes exactly with \"through\" (/θruː/)?",
+        options: [
+          "\"Though\" (/ðoʊ/)",
+          "\"True\" (/truː/)",
+          "\"Tough\" (/tʌf/)",
+          "\"Thought\" (/θɔːt/)"
+        ],
+        correct: 1, // B
+        explanation: "Despite the tricky '-ough' spelling, 'through' is pronounced /θruː/ with the long /uː/ vowel, rhyming with 'true', 'blue', and 'crew'."
+      },
+      {
+        id: 20,
+        category: "Pronunciation",
+        question: "How is the \"ch\" pronounced in \"blockchain\" compared to the Greek-origin word \"scheme\" (as in \"signature scheme\")?",
+        options: [
+          "Both words pronounce \"ch\" as a soft /ʃ/ sound like \"machine\"",
+          "Both words pronounce \"ch\" as a hard /k/ sound like \"cat\"",
+          "In \"blockchain\" it is /k/, whereas in \"scheme\" it is /tʃ/",
+          "In \"blockchain\" it is /tʃ/ (like \"church\"), whereas in \"scheme\" it is /k/"
+        ],
+        correct: 3, // D
+        explanation: "'Chain' uses the standard English affricate /tʃ/ (/ˈblɒk.tʃeɪn/), whereas 'scheme' retains the Greek /k/ pronunciation (/skiːm/)."
+      }
+    ];
+
+    /* ==========================================================================
+       2. 12 KEY EXPRESSIONS DATA (WITH 3BLUE1BROWN-INSPIRED SVG DIAGRAMS)
+    ========================================================================== */
+    const expressionsData = [
+      {
+        num: 1,
+        phrase: "Settle up",
+        frenchPhrase: "Régler ses comptes / Équilibrer les dépenses",
+        definition: "To pay someone the money you owe them so that neither person owes anything anymore.",
+        example: "I paid for the concert tickets and you bought dinner, so let's check the receipts tonight and settle up.",
+        frenchExample: "J'ai payé les billets de concert et tu as payé le dîner, alors vérifions les reçus ce soir et réglons nos comptes.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <rect x="34" y="34" width="60" height="52" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="64" y="65" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">-$25</text>
+          <rect x="146" y="34" width="60" height="52" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="176" y="65" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="bold">+$25</text>
+          <path d="M102 52 H138 M130 45 L138 52 L130 59" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M138 68 H102 M110 61 L102 68 L110 75" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        num: 2,
+        phrase: "Under the hood",
+        frenchPhrase: "Sous le capot / Dans les rouages internes",
+        definition: "Referring to the hidden internal mechanisms or technical processes behind how something works.",
+        example: "Our new calendar app looks super simple to use, but under the hood it syncs across five different time zones automatically.",
+        frenchExample: "Notre nouvelle application de calendrier semble très simple à utiliser, mais dans les rouages internes, elle se synchronise automatiquement sur cinq fuseaux horaires.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <rect x="44" y="24" width="152" height="72" rx="10" fill="#111827" stroke="#334155" stroke-width="2"/>
+          <circle cx="96" cy="60" r="18" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle cx="96" cy="60" r="6" fill="#f59e0b"/>
+          <circle cx="142" cy="60" r="14" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5 3"/>
+          <circle cx="142" cy="60" r="5" fill="#38bdf8"/>
+          <path d="M44 40 H196" stroke="#64748b" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        num: 3,
+        phrase: "Circumvent the need for...",
+        frenchPhrase: "Contourner le besoin de... / Éviter d'avoir recours à...",
+        definition: "To find a smart method or system that makes a traditional requirement or middleman unnecessary.",
+        example: "Installing solar panels on our roof helped us circumvent the need for an expensive backup generator during summer blackouts.",
+        frenchExample: "L'installation de panneaux solaires sur notre toit nous a permis d'éviter d'avoir recours à un générateur de secours coûteux pendant les coupures d'été.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <circle cx="46" cy="60" r="10" fill="#38bdf8"/>
+          <rect x="104" y="42" width="32" height="36" rx="6" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="2.5"/>
+          <path d="M113 53 L127 67 M127 53 L113 67" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M56 60 C76 20, 164 20, 184 60" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M177 53 L184 60 L175 63" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="194" cy="60" r="10" fill="#10b981"/>
+        </svg>`
+      },
+      {
+        num: 4,
+        phrase: "Hand in hand with",
+        frenchPhrase: "Aller de pair avec / Être étroitement lié à",
+        definition: "Closely connected with something else, often occurring together or depending on one another.",
+        example: "Learning to cook healthy meals at home goes hand in hand with saving money every month.",
+        frenchExample: "Apprendre à cuisiner des repas sains à la maison va de pair avec le fait d'économiser de l'argent chaque mois.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <rect x="64" y="42" width="56" height="36" rx="18" stroke="#38bdf8" stroke-width="3.5"/>
+          <rect x="108" y="42" width="56" height="36" rx="18" stroke="#f59e0b" stroke-width="3.5"/>
+          <circle cx="114" cy="60" r="4" fill="#10b981"/>
+        </svg>`
+      },
+      {
+        num: 5,
+        phrase: "Honor system",
+        frenchPhrase: "Système basé sur la confiance / L'honnêteté",
+        definition: "A system in which people are trusted to follow rules or pay fairly without strict supervision or enforcement.",
+        example: "The farm stand by the highway runs on the honor system—you pick your fresh strawberries and drop cash into a wooden box.",
+        frenchExample: "Le stand de la ferme au bord de la route fonctionne sur la confiance — vous prenez vos fraises fraîches et glissez l'argent dans une boîte en bois.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <path d="M120 24 L156 40 V64 C156 84 138 96 120 102 C102 96 84 84 84 64 V40 Z" fill="#111827" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M106 62 L116 72 L136 50" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        num: 6,
+        phrase: "Rack up (debt)",
+        frenchPhrase: "Accumuler (des dettes / des frais)",
+        definition: "To gradually accumulate a large amount of debt, expenses, charges, or points over time.",
+        example: "If you forget to turn off international data roaming while traveling abroad, you can rack up huge phone charges in just a few hours.",
+        frenchExample: "Si vous oubliez de désactiver l'itinérance des données à l'étranger, vous pouvez accumuler d'énormes frais téléphoniques en quelques heures seulement.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <rect x="52" y="76" width="24" height="20" rx="3" fill="#38bdf8" fill-opacity="0.4" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="86" y="60" width="24" height="36" rx="3" fill="#38bdf8" fill-opacity="0.6" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="120" y="42" width="24" height="54" rx="3" fill="#f59e0b" fill-opacity="0.6" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="154" y="22" width="24" height="74" rx="3" fill="#ef4444" fill-opacity="0.5" stroke="#ef4444" stroke-width="2"/>
+          <path d="M56 64 L164 18" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3"/>
+        </svg>`
+      },
+      {
+        num: 7,
+        phrase: "Get into the weeds",
+        frenchPhrase: "Entrer dans les détails techniques / Se perdre dans les détails",
+        definition: "To dive deep into complex, granular details or technicalities of a topic.",
+        example: "Let's summarize the main project timeline first before we get into the weeds with specific software configurations.",
+        frenchExample: "Résumons d'abord le calendrier principal du projet avant d'entrer dans les détails techniques des configurations logicielles.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <circle cx="96" cy="56" r="24" fill="#111827" stroke="#38bdf8" stroke-width="3"/>
+          <path d="M114 74 L136 96" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M84 56 H108 M96 44 V68" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M150 38 H194 M150 54 H186 M150 70 H192 M150 86 H178" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        num: 8,
+        phrase: "Reverse engineer",
+        frenchPhrase: "Faire de la rétro-ingénierie / Remonter à la source",
+        definition: "To analyze a finished product or output carefully in order to deduce how it was originally constructed.",
+        example: "The chef tasted the restaurant's signature sauce and managed to reverse engineer the exact spice blend at home.",
+        frenchExample: "Le chef a goûté la sauce signature du restaurant et a réussi à reconstituer le mélange exact d'épices chez lui.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <polygon points="178,34 204,60 178,86 152,60" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="2.5"/>
+          <path d="M144 60 H102 M112 52 L102 60 L112 68" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="40" y="36" width="22" height="22" rx="4" stroke="#10b981" stroke-width="2"/>
+          <rect x="68" y="36" width="22" height="22" rx="4" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="54" y="64" width="22" height="22" rx="4" stroke="#f59e0b" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        num: 9,
+        phrase: "Cold, hard proof",
+        frenchPhrase: "Une preuve irréfutable / Tangibles et incontestables",
+        definition: "Objective, undeniable, and verifiable evidence that leaves zero room for doubt.",
+        example: "The timestamped security video provided cold, hard proof that the package had been delivered before noon.",
+        frenchExample: "La vidéo de sécurité horodatée a fourni une preuve irréfutable que le colis avait été livré avant midi.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <rect x="76" y="24" width="88" height="72" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M100 60 L114 74 L142 44" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="120" y="88" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="bold">VERIFIED 100%</text>
+        </svg>`
+      },
+      {
+        num: 10,
+        phrase: "Out of thin air",
+        frenchPhrase: "De nulle part / À partir de rien",
+        definition: "Appearing suddenly from nowhere, without coming from any pre-existing source.",
+        example: "When our flight was suddenly canceled, the airline agent seemed to pull two last-minute seats on a partner flight out of thin air.",
+        frenchExample: "Lorsque notre vol a été brusquement annulé, l'agent de la compagnie aérienne a semblé sortir de nulle part deux places de dernière minute sur un vol partenaire.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <path d="M54 74 C68 62, 86 86, 102 74" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M62 56 C76 44, 92 66, 106 54" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="154" cy="60" r="22" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="3"/>
+          <text x="154" y="65" text-anchor="middle" fill="#f59e0b" font-size="15" font-weight="bold">+10</text>
+          <path d="M154 24 V31 M184 36 L179 41 M190 60 H183" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        num: 11,
+        phrase: "Cut in half",
+        frenchPhrase: "Réduit de moitié / Divisé par deux",
+        definition: "Reduced by 50 percent, or divided into two equal parts.",
+        example: "Switching from daily takeaway coffee to brewing at home cut my monthly café spending in half.",
+        frenchExample: "Passer du café à emporter quotidien à la préparation à la maison a réduit de moitié mes dépenses mensuelles au café.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <rect x="46" y="34" width="54" height="52" rx="6" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="73" y="65" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="bold">50</text>
+          <path d="M110 60 H134 M127 53 L134 60 L127 67" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="144" y="60" width="54" height="26" rx="6" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="171" y="77" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="bold">25</text>
+        </svg>`
+      },
+      {
+        num: 12,
+        phrase: "Get into the game",
+        frenchPhrase: "Entrer dans la danse / Se lancer dans l'aventure",
+        definition: "To become actively involved in an activity, competition, or industry.",
+        example: "After practicing acoustic guitar in his bedroom for two years, Leo finally decided to get into the game and join a local band.",
+        frenchExample: "Après avoir pratiqué la guitare acoustique dans sa chambre pendant deux ans, Léo a finalement décidé de se lancer et de rejoindre un groupe local.",
+        svg: `<svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#0b1120]" fill="none">
+          <rect x="92" y="28" width="96" height="64" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="2.5"/>
+          <circle cx="148" cy="60" r="14" stroke="#f59e0b" stroke-width="2.5"/>
+          <circle cx="52" cy="60" r="10" fill="#10b981"/>
+          <path d="M68 60 H106 M98 52 L106 60 L98 68" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       3. DIALOGUE DATA (10 NATURAL LINES WITH BOLDED IDIOMS & FRENCH TRANSLATIONS)
+    ========================================================================== */
+    const dialogueData = [
+      {
+        speaker: "Maya",
+        role: "Friend & Data Analyst",
+        en: "Hey Liam! I just added up our cabin rental, groceries, and gas receipts so we can finally <strong>settle up</strong> from last weekend.",
+        fr: "Salut Liam ! Je viens d'additionner nos reçus de location du chalet, de courses et d'essence pour que nous puissions enfin régler nos comptes du week-end dernier."
+      },
+      {
+        speaker: "Liam",
+        role: "Friend & Software Developer",
+        en: "Awesome! That shared spreadsheet worked great—nobody could <strong>rack up</strong> hidden expenses without everyone else seeing it immediately.",
+        fr: "Génial ! Ce tableau partagé a super bien fonctionné — personne ne pouvait accumuler des dépenses cachées sans que tout le monde le voie immédiatement."
+      },
+      {
+        speaker: "Maya",
+        role: "Friend & Data Analyst",
+        en: "True, though our group tab still runs on the <strong>honor system</strong> because anyone with the link could technically edit a row.",
+        fr: "C'est vrai, même si notre note de groupe fonctionne encore sur la confiance, car n'importe qui ayant le lien pourrait techniquement modifier une ligne."
+      },
+      {
+        speaker: "Liam",
+        role: "Friend & Software Developer",
+        en: "That's actually how Grant explained Bitcoin in that 3Blue1Brown video! Digital signatures <strong>circumvent the need for</strong> trusting your friends not to edit the ledger.",
+        fr: "C'est exactement comme ça que Grant a expliqué le Bitcoin dans cette vidéo de 3Blue1Brown ! Les signatures numériques contournent le besoin de faire confiance à ses amis pour ne pas modifier le registre."
+      },
+      {
+        speaker: "Maya",
+        role: "Friend & Data Analyst",
+        en: "I loved how he showed what happens <strong>under the hood</strong> with SHA-256 hashes—changing even one tiny digit scrambles the entire output.",
+        fr: "J'ai adoré la façon dont il a montré ce qui se passe dans les rouages internes avec les hachages SHA-256 — changer ne serait-ce qu'un minuscule chiffre brouille toute la sortie."
+      },
+      {
+        speaker: "Liam",
+        role: "Friend & Software Developer",
+        en: "And since you can't <strong>reverse engineer</strong> a hash, finding one with sixty leading zeros gives you <strong>cold, hard proof</strong> that real computing work was done.",
+        fr: "Et comme on ne peut pas faire de rétro-ingénierie sur un hachage, en trouver un avec soixante zéros au début vous donne une preuve irréfutable qu'un vrai travail informatique a été effectué."
+      },
+      {
+        speaker: "Maya",
+        role: "Friend & Data Analyst",
+        en: "Right! That proof-of-work goes <strong>hand in hand with</strong> the longest-chain rule so everyone agrees on one single history without a central bank.",
+        fr: "Exactement ! Cette preuve de travail va de pair avec la règle de la chaîne la plus longue pour que tout le monde s'accorde sur un seul historique sans banque centrale."
+      },
+      {
+        speaker: "Liam",
+        role: "Friend & Software Developer",
+        en: "I also liked how miners don't steal coins—the protocol lets them create a block reward <strong>out of thin air</strong> as an incentive to secure the chain.",
+        fr: "J'ai aussi aimé le fait que les mineurs ne volent pas de pièces — le protocole leur permet de créer une récompense de bloc à partir de rien pour les inciter à sécuriser la chaîne."
+      },
+      {
+        speaker: "Maya",
+        role: "Friend & Data Analyst",
+        en: "Plus that reward gets <strong>cut in half</strong> every 210,000 blocks, which caps the total supply at 21 million!",
+        fr: "En plus, cette récompense est réduite de moitié tous les 210 000 blocs, ce qui plafonne l'offre totale à 21 millions !"
+      },
+      {
+        speaker: "Liam",
+        role: "Friend & Software Developer",
+        en: "It's brilliant math. Now, before we <strong>get into the weeds</strong> with elliptic curves, let me send you my half of the cabin bill!",
+        fr: "C'est des mathématiques brillantes. Maintenant, avant d'entrer dans les détails techniques des courbes elliptiques, laisse-moi t'envoyer ma moitié de la facture du chalet !"
+      }
+    ];
+
+    /* ==========================================================================
+       4. QUIZ RENDERING & STATE LOGIC
+    ========================================================================== */
+    const userAnswers = {};
+    let currentFilter = "all";
+    const optionLetters = ["A", "B", "C", "D"];
+
+    const categoryBadgeStyles = {
+      Comprehension: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
+      Vocabulary: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+      Grammar: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+      Pronunciation: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+    };
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      const filtered = currentFilter === "all"
+        ? quizData
+        : quizData.filter(q => q.category === currentFilter);
+
+      filtered.forEach((q) => {
+        const answeredIdx = userAnswers[q.id];
+        const isAnswered = answeredIdx !== undefined;
+
+        const card = document.createElement("article");
+        card.className = "bg-[#111827] rounded-2xl border border-[#1f2937] shadow-lg p-5 sm:p-7 transition hover:border-slate-700";
+        card.id = `question-card-${q.id}`;
+
+        const headerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Question ${q.id} of 20</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${categoryBadgeStyles[q.category]}">
+              ${q.category}
+            </span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white leading-snug mb-5">
+            ${q.question}
+          </h3>
+        `;
+
+        const optionsHTML = q.options.map((optText, idx) => {
+          let btnClasses = "border-[#1f2937] bg-[#0b1120]/80 hover:bg-[#182234] hover:border-slate-600 text-slate-200";
+          let badgeClasses = "bg-[#111827] text-slate-300 border-slate-700";
+          let statusTag = "";
+
+          if (isAnswered) {
+            if (idx === q.correct) {
+              btnClasses = "border-emerald-500 bg-emerald-500/15 text-emerald-100 ring-1 ring-emerald-500/60";
+              badgeClasses = "bg-emerald-500 text-slate-950 border-emerald-400";
+              statusTag = `<span class="ml-auto text-xs font-extrabold text-emerald-400 shrink-0">✓ Correct</span>`;
+            } else if (idx === answeredIdx) {
+              btnClasses = "border-rose-500 bg-rose-500/15 text-rose-100 ring-1 ring-rose-500/60";
+              badgeClasses = "bg-rose-500 text-white border-rose-400";
+              statusTag = `<span class="ml-auto text-xs font-extrabold text-rose-400 shrink-0">✕ Your Answer</span>`;
+            } else {
+              btnClasses = "border-[#1f2937] bg-[#0b1120]/40 text-slate-500 opacity-60";
+              badgeClasses = "bg-[#111827] text-slate-500 border-slate-800";
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              ${isAnswered ? "disabled" : ""}
+              onclick="handleOptionClick(${q.id}, ${idx})"
+              class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-center gap-3.5 ${btnClasses} ${isAnswered ? "cursor-default" : "cursor-pointer"}">
+              <span class="w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-extrabold ${badgeClasses}">
+                ${optionLetters[idx]}
+              </span>
+              <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+              ${statusTag}
+            </button>
+          `;
+        }).join("");
+
+        let explanationHTML = "";
+        if (isAnswered) {
+          const isRight = answeredIdx === q.correct;
+          explanationHTML = `
+            <div class="mt-5 p-4 rounded-xl border ${isRight ? "bg-emerald-950/40 border-emerald-500/40" : "bg-amber-950/30 border-amber-500/40"} animate-fadeIn">
+              <div class="flex items-center gap-2 font-bold text-sm mb-1 ${isRight ? "text-emerald-400" : "text-amber-400"}">
+                <span>${isRight ? "✓ Correct!" : `✕ Incorrect — Correct Answer: ${optionLetters[q.correct]}`}</span>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed text-slate-300">
+                ${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          ${headerHTML}
+          <div class="space-y-2.5">${optionsHTML}</div>
+          ${explanationHTML}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleOptionClick(questionId, optionIndex) {
+      if (userAnswers[questionId] !== undefined) return;
+      userAnswers[questionId] = optionIndex;
+      updateScoreUI();
+      renderQuiz();
+    }
+
+    function updateScoreUI() {
+      const answeredIds = Object.keys(userAnswers);
+      const totalAnswered = answeredIds.length;
+      let score = 0;
+
+      answeredIds.forEach(idStr => {
+        const q = quizData.find(item => item.id === Number(idStr));
+        if (q && userAnswers[idStr] === q.correct) {
+          score++;
+        }
+      });
+
+      const pct = (totalAnswered / 20) * 100;
+      document.getElementById("live-score").textContent = `Score: ${score} / 20`;
+      document.getElementById("answered-count").textContent = `(${totalAnswered}/20)`;
+      document.getElementById("nav-progress-bar").style.width = `${pct}%`;
+      document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+
+      const summaryBanner = document.getElementById("quiz-summary-banner");
+      if (totalAnswered === 20) {
+        summaryBanner.classList.remove("hidden");
+        document.getElementById("summary-headline").textContent = `Final Score: ${score} / 20 (${Math.round((score / 20) * 100)}%)`;
+        let feedback = "Exceptional mastery of cryptographic concepts, grammar, and English phonetics!";
+        if (score < 12) feedback = "Good start! Read through the explanations above and reset the quiz to sharpen your score.";
+        else if (score < 17) feedback = "Strong performance! Check the few missed explanations above to reach 100%.";
+        document.getElementById("summary-subtext").textContent = feedback;
+      } else {
+        summaryBanner.classList.add("hidden");
+      }
+    }
+
+    function resetQuiz() {
+      for (const key in userAnswers) {
+        delete userAnswers[key];
+      }
+      updateScoreUI();
+      renderQuiz();
+      showToast("Quiz reset! All 20 questions are ready.");
+    }
+
+    document.getElementById("reset-quiz-btn").addEventListener("click", resetQuiz);
+
+    // Filter tabs event listeners
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1f2937] hover:border-slate-500 transition cursor-pointer";
+        });
+        btn.className = "filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer";
+        currentFilter = btn.getAttribute("data-filter");
+        renderQuiz();
+      });
+    });
+
+    /* ==========================================================================
+       5. 12 EXPRESSIONS RENDERING & FRENCH TRANSLATION TOGGLES
+    ========================================================================== */
+    let allExpressionsTranslated = false;
+
+    function renderExpressions() {
+      const grid = document.getElementById("expressions-grid");
+      grid.innerHTML = "";
+
+      expressionsData.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "bg-[#111827] rounded-2xl border border-[#1f2937] shadow-lg p-5 flex flex-col justify-between hover:border-slate-700 transition";
+
+        card.innerHTML = `
+          <div>
+            <!-- Custom SVG Vector Diagram -->
+            <div class="mb-4 overflow-hidden rounded-xl border border-[#1f2937]">
+              ${item.svg}
+            </div>
+
+            <!-- Number & Expression Title -->
+            <h3 class="text-lg font-extrabold text-white leading-snug mb-2">
+              <span class="text-amber-400 mr-1">${item.num}.</span> "${item.phrase}"
+            </h3>
+
+            <!-- English Definition -->
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              ${item.definition}
+            </p>
+
+            <!-- Everyday Concrete Example -->
+            <div class="bg-[#0b1120] rounded-xl p-3.5 border border-[#1f2937] mb-4">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-cyan-400 mb-1">Everyday Example</span>
+              <p class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+                "${item.example}"
+              </p>
+            </div>
+
+            <!-- Hidden-by-default French Translation Box -->
+            <div id="expr-fr-${item.num}" class="hidden mb-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 animate-fadeIn">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">French Translation</span>
+              <p class="text-xs sm:text-sm font-bold text-white mb-1.5">→ ${item.frenchPhrase}</p>
+              <p class="text-xs text-slate-300 italic leading-relaxed">« ${item.frenchExample} »</p>
+            </div>
+          </div>
+
+          <!-- Toggle Button -->
+          <button
+            type="button"
+            id="expr-btn-${item.num}"
+            onclick="toggleSingleExpression(${item.num})"
+            class="w-full py-2.5 px-3 rounded-xl text-xs font-bold border border-[#1f2937] bg-[#182234] hover:bg-slate-800 text-amber-400 transition cursor-pointer">
+            Show French Translation
+          </button>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleSingleExpression(num) {
+      const box = document.getElementById(`expr-fr-${num}`);
+      const btn = document.getElementById(`expr-btn-${num}`);
+      const isHidden = box.classList.contains("hidden");
+
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.textContent = "Hide French Translation";
+        btn.classList.add("border-amber-500/50", "bg-amber-500/15");
+      } else {
+        box.classList.add("hidden");
+        btn.textContent = "Show French Translation";
+        btn.classList.remove("border-amber-500/50", "bg-amber-500/15");
+      }
+    }
+
+    document.getElementById("toggle-all-expressions-btn").addEventListener("click", () => {
+      allExpressionsTranslated = !allExpressionsTranslated;
+      expressionsData.forEach(item => {
+        const box = document.getElementById(`expr-fr-${item.num}`);
+        const btn = document.getElementById(`expr-btn-${item.num}`);
+        if (allExpressionsTranslated) {
+          box.classList.remove("hidden");
+          btn.textContent = "Hide French Translation";
+          btn.classList.add("border-amber-500/50", "bg-amber-500/15");
+        } else {
+          box.classList.add("hidden");
+          btn.textContent = "Show French Translation";
+          btn.classList.remove("border-amber-500/50", "bg-amber-500/15");
+        }
+      });
+    });
+
+    /* ==========================================================================
+       6. DIALOGUE RENDERING, TRANSLATION TOGGLES & SPEECH SYNTHESIS AUDIO
+    ========================================================================== */
+    let allDialogueTranslated = false;
+    let isSpeaking = false;
+
+    function renderDialogue() {
+      const container = document.getElementById("dialogue-container");
+      container.innerHTML = "";
+
+      dialogueData.forEach((turn, idx) => {
+        const isMaya = turn.speaker === "Maya";
+        const row = document.createElement("div");
+        row.id = `dialogue-line-${idx}`;
+        row.className = `p-4 sm:p-5 rounded-2xl bg-[#111827] border ${isMaya ? "border-amber-500/25" : "border-cyan-500/25"} transition-all duration-200`;
+
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${isMaya ? "bg-amber-500 text-slate-950" : "bg-cyan-400 text-slate-950"}">
+                ${turn.speaker[0]}
+              </span>
+              <div>
+                <span class="font-bold text-sm text-white">${turn.speaker}</span>
+                <span class="text-xs text-slate-400 ml-1.5">• ${turn.role}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="dlg-btn-${idx}"
+              onclick="toggleSingleDialogue(${idx})"
+              class="px-3 py-1 rounded-lg text-xs font-extrabold border border-[#1f2937] bg-[#182234] hover:bg-slate-800 text-amber-400 transition cursor-pointer">
+              FR
+            </button>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed sm:pl-10 [&_strong]:text-amber-300 [&_strong]:font-semibold">
+            ${turn.en}
+          </p>
+
+          <div id="dlg-fr-${idx}" class="hidden mt-3 sm:ml-10 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-slate-300 italic animate-fadeIn">
+            ${turn.fr}
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    function toggleSingleDialogue(idx) {
+      const box = document.getElementById(`dlg-fr-${idx}`);
+      const btn = document.getElementById(`dlg-btn-${idx}`);
+      const isHidden = box.classList.contains("hidden");
+
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.classList.add("bg-amber-500", "text-slate-950", "border-amber-400");
+        btn.classList.remove("bg-[#182234]", "text-amber-400");
+      } else {
+        box.classList.add("hidden");
+        btn.classList.remove("bg-amber-500", "text-slate-950", "border-amber-400");
+        btn.classList.add("bg-[#182234]", "text-amber-400");
+      }
+    }
+
+    document.getElementById("toggle-all-dialogue-btn").addEventListener("click", (e) => {
+      allDialogueTranslated = !allDialogueTranslated;
+      dialogueData.forEach((_, idx) => {
+        const box = document.getElementById(`dlg-fr-${idx}`);
+        const btn = document.getElementById(`dlg-btn-${idx}`);
+        if (allDialogueTranslated) {
+          box.classList.remove("hidden");
+          btn.classList.add("bg-amber-500", "text-slate-950", "border-amber-400");
+          btn.classList.remove("bg-[#182234]", "text-amber-400");
+        } else {
+          box.classList.add("hidden");
+          btn.classList.remove("bg-amber-500", "text-slate-950", "border-amber-400");
+          btn.classList.add("bg-[#182234]", "text-amber-400");
+        }
+      });
+      e.target.textContent = allDialogueTranslated
+        ? "Hide Full French Translation"
+        : "Show Full French Translation";
+    });
+
+    function clearDialogueHighlights() {
+      dialogueData.forEach((_, idx) => {
+        const el = document.getElementById(`dialogue-line-${idx}`);
+        if (el) {
+          el.classList.remove("ring-2", "ring-cyan-400", "bg-[#182234]");
+        }
+      });
+    }
+
+    // Native Web Speech API Audio Playback with Active Line Highlighting
+    document.getElementById("listen-dialogue-btn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.");
+        return;
+      }
+
+      const label = document.getElementById("listen-btn-label");
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        label.textContent = "Listen to Dialogue";
+        clearDialogueHighlights();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      isSpeaking = true;
+      label.textContent = "Stop Audio";
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoices = voices.filter(v => v.lang.startsWith("en"));
+
+      dialogueData.forEach((turn, idx) => {
+        const cleanText = turn.en.replace(/<[^>]*>/g, "");
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = "en-US";
+        utterance.rate = 0.98;
+        utterance.pitch = turn.speaker === "Maya" ? 1.12 : 0.92;
+
+        if (enVoices.length > 1) {
+          utterance.voice = turn.speaker === "Maya" ? enVoices[0] : enVoices[1];
+        }
+
+        utterance.onstart = () => {
+          clearDialogueHighlights();
+          const lineEl = document.getElementById(`dialogue-line-${idx}`);
+          if (lineEl) {
+            lineEl.classList.add("ring-2", "ring-cyan-400", "bg-[#182234]");
+          }
+        };
+
+        utterance.onend = () => {
+          if (idx === dialogueData.length - 1) {
+            isSpeaking = false;
+            label.textContent = "Listen to Dialogue";
+            clearDialogueHighlights();
+          }
+        };
+
+        window.speechSynthesis.speak(utterance);
+      });
+    });
+
+    /* ==========================================================================
+       7. TOAST HELPER & INITIALIZATION
+    ========================================================================== */
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderQuiz();
+      renderExpressions();
+      renderDialogue();
+    });
+  </script>
+</body>
+</html>

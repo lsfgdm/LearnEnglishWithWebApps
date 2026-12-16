@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Does the Research Say About Comprehensible Input? — Interactive English Lesson</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#faf7f2',
+            ivory: '#ffffff',
+            cardSoft: '#f3ede3',
+            navy: '#132238',
+            navyDeep: '#0c1726',
+            terracotta: '#c85a32',
+            terracottaDark: '#a64420',
+            sage: '#2f6f5e',
+            sageLight: '#e6f1ee',
+            borderWarm: '#e4ddd1',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf7f2;
+      color: #132238;
+    }
+    .option-btn {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#c85a32] selection:text-white">
+
+  <!-- =======================================================================
+       STICKY EDITORIAL NAVIGATION BAR
+  ======================================================================== -->
+  <nav class="sticky top-0 z-50 bg-[#132238]/95 backdrop-blur-md border-b border-[#253a59] text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2.5 gap-2.5">
+        <!-- Brand & Section Anchors -->
+        <div class="flex items-center justify-between lg:justify-start gap-3">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#c85a32] shadow-[0_0_8px_#c85a32]"></span>
+            <span class="text-xs sm:text-sm font-extrabold tracking-tight text-white">
+              Language Jones • SLA Lesson
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            <a href="#video-section" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1d314f] text-amber-200 border border-[#2f4970] hover:border-amber-300/60 transition">
+              Video
+            </a>
+            <a href="#quiz-section" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold bg-[#c85a32] text-white hover:bg-[#a64420] transition">
+              Quiz (20)
+            </a>
+            <a href="#expressions-section" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1d314f] text-slate-100 border border-[#2f4970] hover:border-[#5da491] transition">
+              Expressions (12)
+            </a>
+            <a href="#dialogue-section" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1d314f] text-slate-100 border border-[#2f4970] hover:border-amber-300/60 transition">
+              Dialogue
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Score, Progress Bar & Reset Button -->
+        <div class="flex items-center justify-between lg:justify-end gap-3 bg-[#0c1726] px-3.5 py-1.5 rounded-xl border border-[#253a59]">
+          <div class="flex items-center gap-2.5">
+            <span id="live-score" class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-[#2f6f5e]/25 text-emerald-300 border border-[#2f6f5e]/50">
+              Score: 0 / 20
+            </span>
+            <div class="w-24 sm:w-28 bg-slate-800 rounded-full h-2 overflow-hidden border border-slate-700">
+              <div id="nav-progress-bar" class="bg-gradient-to-r from-[#c85a32] via-amber-400 to-[#48a38b] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="answered-count" class="text-[11px] font-medium text-slate-300">(0/20)</span>
+          </div>
+          <button
+            id="reset-quiz-btn"
+            type="button"
+            class="px-3 py-1 rounded-lg text-xs font-bold bg-[#1d314f] hover:bg-[#2a456e] text-amber-300 border border-amber-400/30 transition cursor-pointer">
+            Reset Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       HERO HEADER & EMBEDDED YOUTUBE VIDEO SECTION
+  ======================================================================== -->
+  <header id="video-section" class="scroll-mt-24 relative overflow-hidden border-b border-[#e4ddd1] bg-gradient-to-b from-[#f3ede3] via-[#faf7f2] to-[#faf7f2]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#132238] text-amber-200">
+            <span class="w-2 h-2 rounded-full bg-[#c85a32]"></span>
+            Language Jones • Dr. Taylor Jones
+          </span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#2f6f5e] border border-[#d6cfc2]">
+            Second Language Acquisition • Krashen • Swain • Schmidt
+          </span>
+        </div>
+        <span class="text-xs font-bold text-[#c85a32] bg-white px-3 py-1 rounded-full border border-[#e4ddd1]">
+          Interactive English Lesson
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#132238] leading-tight mb-3">
+        What Does the Research Say About <span class="text-[#c85a32]">Comprehensible Input</span>?
+      </h1>
+      <p class="text-slate-700 text-sm sm:text-base max-w-3xl leading-relaxed mb-8">
+        Explore Dr. Taylor Jones’s empirical breakdown of <strong class="text-[#132238]">Stephen Krashen’s Monitor Model</strong>, why <span class="text-[#2f6f5e] font-semibold">Canadian French immersion</span> revealed the limits of input alone, and how <span class="text-[#c85a32] font-semibold">Swain’s Output Hypothesis</span> and <span class="text-[#132238] font-semibold">Schmidt’s Noticing Hypothesis</span> reshape modern language learning.
+      </p>
+
+      <!-- Responsive 16:9 Embedded Video -->
+      <div class="relative w-full max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border-2 border-[#132238]/15 bg-black">
+        <div class="relative pt-[56.25%]">
+          <iframe
+            class="absolute inset-0 w-full h-full"
+            src="https://www.youtube.com/embed/qE45KoflS3k"
+            title="What does the research say about Comprehensible Input? — Language Jones"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN CONTENT CONTAINER
+  ======================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <!-- =====================================================================
+         SECTION 1: INTERACTIVE 20-QUESTION QUIZ
+    ====================================================================== -->
+    <section id="quiz-section" class="scroll-mt-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#c85a32] mb-1">Section 01 • Interactive Assessment</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#132238]">20-Question Comprehension &amp; Language Check</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Select an option to lock in your answer, highlight the correct solution, and read a concise English explanation.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-1.5" id="category-filters">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#132238] text-white transition cursor-pointer">
+            All (20)
+          </button>
+          <button type="button" data-filter="Comprehension" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-[#e4ddd1] hover:border-[#132238] transition cursor-pointer">
+            Comprehension (5)
+          </button>
+          <button type="button" data-filter="Vocabulary" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-[#e4ddd1] hover:border-[#c85a32] transition cursor-pointer">
+            Vocabulary (5)
+          </button>
+          <button type="button" data-filter="Grammar" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-[#e4ddd1] hover:border-[#2f6f5e] transition cursor-pointer">
+            Grammar (5)
+          </button>
+          <button type="button" data-filter="Pronunciation" class="filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-[#e4ddd1] hover:border-amber-600 transition cursor-pointer">
+            Pronunciation (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- Full-Width Progress Bar -->
+      <div class="w-full bg-[#e9e2d6] border border-[#dcd3c4] rounded-full h-3 mb-8 overflow-hidden p-0.5">
+        <div id="quiz-progress-bar" class="bg-gradient-to-r from-[#c85a32] via-amber-500 to-[#2f6f5e] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="quiz-container" class="space-y-6"></div>
+
+      <!-- Completion Summary Banner -->
+      <div id="quiz-summary-banner" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-[#132238] text-white border border-[#2f4970] shadow-xl animate-fadeIn">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Quiz Completed</span>
+            <h3 id="summary-headline" class="text-2xl font-extrabold text-white mt-1">Final Score: 0 / 20</h3>
+            <p id="summary-subtext" class="text-slate-300 text-sm mt-1">Review the explanations above or reset the quiz to practice again.</p>
+          </div>
+          <button
+            type="button"
+            onclick="resetQuiz()"
+            class="px-5 py-3 rounded-xl text-sm font-bold bg-[#c85a32] hover:bg-[#a64420] text-white shadow-md transition cursor-pointer">
+            Reset &amp; Try Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: 12 KEY EXPRESSIONS WITH VECTOR ILLUSTRATIONS & FR TOGGLES
+    ====================================================================== -->
+    <section id="expressions-section" class="scroll-mt-24 pt-10 border-t border-[#e4ddd1]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#2f6f5e] mb-1">Section 02 • Essential Academic &amp; Idiomatic Lexis</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#132238]">12 Key Expressions from the Video</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Each card includes a custom vector illustration, phonetic transcription, English definition, everyday example, and a button to reveal the French translation.
+          </p>
+        </div>
+
+        <button
+          id="toggle-all-expressions-btn"
+          type="button"
+          class="self-start md:self-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#132238] hover:bg-[#1f3557] text-amber-200 shadow transition cursor-pointer">
+          Toggle All French Translations
+        </button>
+      </div>
+
+      <!-- 12 Expressions Grid -->
+      <div id="expressions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: DIALOGUE PRACTICE WITH AUDIO & FRENCH TOGGLES
+    ====================================================================== -->
+    <section id="dialogue-section" class="scroll-mt-24 pt-10 border-t border-[#e4ddd1]">
+      <div class="bg-white rounded-3xl border border-[#e4ddd1] shadow-xl overflow-hidden">
+        <!-- Dialogue Header -->
+        <div class="bg-[#132238] text-white p-6 sm:p-8 border-b border-[#253a59]">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 mb-1">Section 03 • Everyday Conversation Practice</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Rethinking How We Learn a Foreign Language</h2>
+              <p class="text-slate-300 text-sm mt-2 max-w-2xl leading-relaxed">
+                <strong class="text-white">Scenario:</strong> Two colleagues, <span class="text-emerald-300 font-semibold">Elena</span> and <span class="text-amber-300 font-semibold">Marcus</span>, compare pure immersion apps with explicit grammar and speaking practice after watching Dr. Taylor Jones’s video.
+              </p>
+            </div>
+
+            <!-- Audio & Master Translation Controls -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="listen-dialogue-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#2f6f5e] hover:bg-[#25594b] text-white shadow transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <span id="listen-btn-label">Listen to Dialogue</span>
+              </button>
+
+              <button
+                id="toggle-all-dialogue-btn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#c85a32] hover:bg-[#a64420] text-white transition cursor-pointer">
+                Show French Translation
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dialogue Turns Container -->
+        <div id="dialogue-container" class="p-4 sm:p-8 space-y-4 bg-[#faf7f2]"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#132238] text-slate-300 py-8 mt-16 border-t border-[#253a59]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>Interactive English &amp; Applied Linguistics Module • Inspired by Language Jones ("What does the research say about Comprehensible Input?")</p>
+      <a href="#video-section" class="text-amber-300 hover:text-amber-200 font-semibold">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Toast Box -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#132238] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 animate-fadeIn"></div>
+
+  <script>
+    /* ==========================================================================
+       1. QUIZ DATA (20 QUESTIONS)
+       Strict Anti-Guessing Distribution Verification:
+       A (index 0): Q1, Q5, Q9, Q13, Q17  -> 5 questions
+       B (index 1): Q3, Q7, Q11, Q15, Q19 -> 5 questions
+       C (index 2): Q2, Q6, Q10, Q14, Q18 -> 5 questions
+       D (index 3): Q4, Q8, Q12, Q16, Q20 -> 5 questions
+       Pattern: A - C - B - D - A - C - B - D - A - C - B - D - A - C - B - D - A - C - B - D
+       -> Exactly 5 A, 5 B, 5 C, 5 D, and zero consecutive identical letters!
+    ========================================================================== */
+    const quizData = [
+      // --- CATEGORY 1: COMPREHENSION (5) ---
+      {
+        id: 1,
+        category: "Comprehension",
+        question: "According to Dr. Taylor Jones, why is Stephen Krashen’s formula 'i + 1' problematic from an empirical scientific perspective?",
+        options: [
+          "Because 'i' and '+1' are never clearly defined or operationalized, making the hypothesis unfalsifiable",
+          "Because Krashen insisted that 'i + 1' only works for children under the age of four",
+          "Because 'i + 1' requires learners to memorize fifty irregular verbs before listening to any audio",
+          "Because modern brain scans proved that humans cannot process input slightly above their current level"
+        ],
+        correct: 0, // A
+        explanation: "Jones highlights Barry McLaughlin’s (1987) critique: Krashen never rigorously defined how to measure a learner's current level 'i' or '+1', making the claim circular and untestable."
+      },
+      {
+        id: 2,
+        category: "Comprehension",
+        question: "What major limitation did researchers discover in Canadian French immersion programs where students received massive amounts of comprehensible input?",
+        options: [
+          "The students forgot how to speak English after two years of French classes",
+          "The students refused to read French books unless they were translated word for word",
+          "Their listening comprehension became strong, but their spoken and written grammar remained noticeably non-native",
+          "They scored lower in mathematics and science than students in regular monolingual schools"
+        ],
+        correct: 2, // C
+        explanation: "While immersion students developed strong comprehension, their productive speaking and writing still showed persistent grammatical inaccuracies—showing that input alone is not enough."
+      },
+      {
+        id: 3,
+        category: "Comprehension",
+        question: "What did Merrill Swain conclude in her 1985 'Output Hypothesis' based on those Canadian immersion findings?",
+        options: [
+          "Speaking a foreign language early causes permanent pronunciation damage and must be delayed",
+          "Producing language forces learners to notice gaps in their knowledge and process syntax deeply",
+          "Silent reading for two hours a day completely replaces the need for conversation practice",
+          "Explicit grammar explanations work only when taught in the learner's native language"
+        ],
+        correct: 1, // B
+        explanation: "Swain argued that 'pushed output' (speaking and writing) forces learners to move from semantic guessing to syntactic processing, helping them notice what they do not yet know how to say."
+      },
+      {
+        id: 4,
+        category: "Comprehension",
+        question: "What did Norris and Ortega’s landmark 2000 meta-analysis of 49 experimental studies conclude about explicit language instruction?",
+        options: [
+          "Explicit instruction has zero measurable benefit compared to passive exposure alone",
+          "Explicit grammar instruction works only for vocabulary and never for sentence structure",
+          "Implicit exposure outperforms explicit instruction on every single type of language test",
+          "Explicit instruction leads to substantially larger gains than implicit exposure alone, and those gains are durable"
+        ],
+        correct: 3, // D
+        explanation: "Norris & Ortega (2000) found that focused, explicit instruction produces significantly larger, lasting improvements than implicit-only approaches—even when accounting for test bias."
+      },
+      {
+        id: 5,
+        category: "Comprehension",
+        question: "Why does Dr. Taylor Jones bring up his own experience learning Arabic as an example of Richard Schmidt’s 'Noticing Hypothesis'?",
+        options: [
+          "Because he could not hear the subtle distinction between plain and emphatic/pharyngeal consonants until it was explicitly pointed out",
+          "Because watching Arabic cartoons without subtitles made him fluent in three weeks",
+          "Because Arabic has no grammatical rules that differ from English",
+          "Because native Arabic speakers never use comprehensible input with beginners"
+        ],
+        correct: 0, // A
+        explanation: "Jones explains that without explicit guidance to help him notice pharyngeal and emphatic contrasts, those sounds blurred together in raw input—illustrating Schmidt’s Noticing Hypothesis."
+      },
+
+      // --- CATEGORY 2: VOCABULARY (5) ---
+      {
+        id: 6,
+        category: "Vocabulary",
+        question: "In the video, what does the idiom 'to hawk one's wares' mean when referring to online language influencers?",
+        options: [
+          "To quietly conduct double-blind laboratory experiments in a university",
+          "To translate classic literature into endangered indigenous languages",
+          "To aggressively promote and sell one's products, courses, or apps",
+          "To criticize peer-reviewed academic journals for being too technical"
+        ],
+        correct: 2, // C
+        explanation: "'To hawk one's wares' means to actively peddle or promote goods and services—used by Jones to describe content creators selling apps or courses under the banner of 'comprehensible input'."
+      },
+      {
+        id: 7,
+        category: "Vocabulary",
+        question: "What does the adverb 'ostensibly' mean in the context of 'studies that are ostensibly testing comprehensible input'?",
+        options: [
+          "Secretly and illegally without university approval",
+          "Apparently or supposedly on the surface, though perhaps not actually so",
+          "Unanimously and without a single dissenting researcher",
+          "Slowly over a period of more than fifty years"
+        ],
+        correct: 1, // B
+        explanation: "'Ostensibly' means 'apparently or purportedly, but perhaps not actually'—pointing out that some studies claim to test pure comprehensible input while quietly including other variables."
+      },
+      {
+        id: 8,
+        category: "Vocabulary",
+        question: "What is a 'caveat' when a researcher adds a caveat to a scientific conclusion?",
+        options: [
+          "A celebration party held after publishing a best-selling textbook",
+          "A financial grant awarded by a government education ministry",
+          "A computer program that automatically grades multiple-choice exams",
+          "A warning, limitation, or qualifying condition that must be kept in mind"
+        ],
+        correct: 3, // D
+        explanation: "A 'caveat' is an important qualification or warning about the limits of a claim or experimental finding."
+      },
+      {
+        id: 9,
+        category: "Vocabulary",
+        question: "If several independent lines of linguistic evidence 'converge on' the same conclusion, what do they do?",
+        options: [
+          "They come together from different directions to support and point to the same result",
+          "They contradict each other completely and cancel out the data",
+          "They disappear from academic databases after ten years",
+          "They focus exclusively on children learning their first language"
+        ],
+        correct: 0, // A
+        explanation: "'To converge on' means to come together toward a common point or conclusion—indicating strong agreement across different research methods."
+      },
+      {
+        id: 10,
+        category: "Vocabulary",
+        question: "What does the adjective 'salient' mean when describing grammatical features in input?",
+        options: [
+          "Completely invisible and impossible to pronounce",
+          "Outdated and no longer spoken by younger generations",
+          "Noticeable, prominent, and standing out clearly to the learner's attention",
+          "Restricted strictly to formal legal documents"
+        ],
+        correct: 2, // C
+        explanation: "In linguistics, a 'salient' feature is one that stands out prominently so learners can easily perceive and notice it."
+      },
+
+      // --- CATEGORY 3: GRAMMAR (5) ---
+      {
+        id: 11,
+        category: "Grammar",
+        question: "Choose the correct inverted Third Conditional form: '______ Krashen operationalized i + 1 clearly, researchers could have tested it directly.'",
+        options: [
+          "If Krashen has",
+          "Had Krashen",
+          "Would Krashen have",
+          "Having Krashen"
+        ],
+        correct: 1, // B
+        explanation: "Formal counterfactual inversion omits 'if' and places 'Had' before the subject: 'Had Krashen operationalized...' (= 'If Krashen had operationalized...')."
+      },
+      {
+        id: 12,
+        category: "Grammar",
+        question: "Select the correct relative pronoun: 'Krashen, ______ Monitor Model dominated 1980s language pedagogy, argued against explicit grammar drills.'",
+        options: [
+          "who",
+          "whom",
+          "which",
+          "whose"
+        ],
+        correct: 3, // D
+        explanation: "'Whose' is the possessive relative pronoun required before the noun phrase 'Monitor Model' to show that the model belongs to Krashen."
+      },
+      {
+        id: 13,
+        category: "Grammar",
+        question: "Complete this passive reporting structure: 'Comprehensible input is widely ______ to be necessary, though not sufficient, for full proficiency.'",
+        options: [
+          "acknowledged",
+          "acknowledging",
+          "acknowledge",
+          "acknowledges"
+        ],
+        correct: 0, // A
+        explanation: "In academic English, the passive reporting pattern 'is + past participle + to-infinitive' requires the past participle 'acknowledged'."
+      },
+      {
+        id: 14,
+        category: "Grammar",
+        question: "Choose the best participial clause: '______ decades of classroom data, meta-analyses consistently show a clear advantage for focused instruction.'",
+        options: [
+          "Synthesize",
+          "Synthesized",
+          "Synthesizing",
+          "To synthesis"
+        ],
+        correct: 2, // C
+        explanation: "The active present participle 'Synthesizing' introduces an adverbial clause explaining how the meta-analyses arrive at their conclusion."
+      },
+      {
+        id: 15,
+        category: "Grammar",
+        question: "Select the accurate negative inversion structure: 'Not only ______ input need to be comprehensible, but learners must also notice key forms.'",
+        options: [
+          "it does",
+          "does",
+          "is",
+          "has"
+        ],
+        correct: 1, // B
+        explanation: "When a sentence begins with the negative adverbial 'Not only', subject-auxiliary inversion is mandatory: 'Not only does input need...'."
+      },
+
+      // --- CATEGORY 4: PRONUNCIATION (5) ---
+      {
+        id: 16,
+        category: "Pronunciation",
+        question: "How does the primary syllable stress change between the singular noun 'hypothesis' (/haɪˈpɒθ.ə.sɪs/) and its plural 'hypotheses' (/haɪˈpɒθ.ə.siːz/)?",
+        options: [
+          "The singular stresses the first syllable, while the plural stresses the final syllable",
+          "The singular stresses the third syllable, while the plural stresses the first syllable",
+          "Both words stress the final syllable '-sis' / '-ses'",
+          "Primary stress stays on the second syllable '-POTH-' in both, while the ending shifts from /-ɪs/ to /-iːz/"
+        ],
+        correct: 3, // D
+        explanation: "Both 'hy-POTH-e-sis' and 'hy-POTH-e-ses' keep primary stress on the second syllable, while the plural ending '-es' is pronounced with a long /iːz/."
+      },
+      {
+        id: 17,
+        category: "Pronunciation",
+        question: "Where does primary word stress fall in the adverb 'ostensibly' (/ɒˈsten.sə.bli/)?",
+        options: [
+          "On the second syllable: os-TEN-si-bly",
+          "On the first syllable: OS-ten-si-bly",
+          "On the third syllable: os-ten-SI-bly",
+          "On the fourth syllable: os-ten-si-BLY"
+        ],
+        correct: 0, // A
+        explanation: "Primary stress falls on the second syllable: os-TEN-si-bly (/ɒˈsten.sə.bli/), matching its base adjective 'os-TEN-si-ble'."
+      },
+      {
+        id: 18,
+        category: "Pronunciation",
+        question: "Which word contains the exact same stressed vowel sound /ɪ/ as the second syllable of 'empirical' (/ɪmˈpɪr.ɪ.kəl/)?",
+        options: [
+          "'Spike' (/spaɪk/)",
+          "'Speak' (/spiːk/)",
+          "'Mirror' (/ˈmɪr.ər/)",
+          "'Spare' (/speər/)"
+        ],
+        correct: 2, // C
+        explanation: "The stressed syllable '-pir-' in 'empirical' uses the short lax vowel /ɪ/ before /r/, matching the stressed vowel in 'mirror' (/ˈmɪr.ər/)."
+      },
+      {
+        id: 19,
+        category: "Pronunciation",
+        question: "In the word 'subtle' (used when describing subtle phonetic contrasts in Arabic), which letter is completely silent?",
+        options: [
+          "The letter 't'",
+          "The letter 'b' (/ˈsʌt.əl/)",
+          "The letter 'l'",
+          "The initial letter 's'"
+        ],
+        correct: 1, // B
+        explanation: "In 'subtle' (/ˈsʌt.əl/), the letter 'b' is completely silent—just like in 'debt' and 'doubt'."
+      },
+      {
+        id: 20,
+        category: "Pronunciation",
+        question: "How is the consonant digraph 'ph' pronounced in the linguistic term 'pharyngeal' (/ˌfær.ɪnˈdʒiː.əl/)?",
+        options: [
+          "As a voiceless stop /p/, just like in 'paper'",
+          "As a voiced bilabial /b/, just like in 'banana'",
+          "It is completely silent, just like the 'k' in 'know'",
+          "As a voiceless labiodental fricative /f/, just like in 'phonetics'"
+        ],
+        correct: 3, // D
+        explanation: "In Greek-derived linguistic terms such as 'pharyngeal', 'phonology', and 'morphology', 'ph' is consistently pronounced /f/."
+      }
+    ];
+
+    /* ==========================================================================
+       2. 12 KEY EXPRESSIONS DATA (WITH BESPOKE SVG ILLUSTRATIONS & FR TOGGLES)
+    ========================================================================== */
+    const expressionsData = [
+      {
+        num: 1,
+        phrase: "To hawk one's wares",
+        phonetics: "/tuː hɔːk wʌnz weərz/ • idiom",
+        frenchPhrase: "Vanter / Vendre sa marchandise",
+        definition: "To aggressively promote, advertise, or sell one's products, courses, or services.",
+        frenchDefinition: "Promouvoir, faire de la publicité ou vendre activement ses produits, cours ou services.",
+        example: "Every time I open social media, another self-proclaimed polyglot is trying to hawk their wares with a miracle language app.",
+        frenchExample: "Chaque fois que j'ouvre les réseaux sociaux, un autre polyglotte autoproclamé essaie de vendre sa marchandise avec une application miracle.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <path d="M52 64 L104 38 V82 L52 64 Z" fill="#c85a32" fill-opacity="0.18" stroke="#c85a32" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="38" y="54" width="14" height="18" rx="3" fill="#132238"/>
+          <path d="M116 44 C126 52 126 68 116 76 M128 36 C144 50 144 70 128 84" stroke="#2f6f5e" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="154" y="38" width="48" height="40" rx="8" fill="#132238"/>
+          <text x="178" y="62" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">APP $</text>
+        </svg>`
+      },
+      {
+        num: 2,
+        phrase: "To lay out",
+        phonetics: "/tuː leɪ aʊt/ • phrasal verb",
+        frenchPhrase: "Exposer / Présenter clairement",
+        definition: "To explain or present ideas, arguments, or evidence clearly and systematically.",
+        frenchDefinition: "Expliquer ou présenter des idées, des arguments ou des preuves de manière claire et systématique.",
+        example: "Before judging the theory, let's lay out the five core hypotheses so everyone understands the framework.",
+        frenchExample: "Avant de juger la théorie, exposons clairement les cinq hypothèses fondamentales afin que tout le monde comprenne le cadre.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <rect x="32" y="28" width="50" height="60" rx="8" fill="white" stroke="#132238" stroke-width="2"/>
+          <text x="57" y="62" text-anchor="middle" fill="#c85a32" font-size="13" font-weight="bold">01</text>
+          <rect x="95" y="28" width="50" height="60" rx="8" fill="white" stroke="#132238" stroke-width="2"/>
+          <text x="120" y="62" text-anchor="middle" fill="#2f6f5e" font-size="13" font-weight="bold">02</text>
+          <rect x="158" y="28" width="50" height="60" rx="8" fill="white" stroke="#132238" stroke-width="2"/>
+          <text x="183" y="62" text-anchor="middle" fill="#132238" font-size="13" font-weight="bold">03</text>
+        </svg>`
+      },
+      {
+        num: 3,
+        phrase: "To fare against",
+        phonetics: "/tuː feər əˈɡenst/ • verb phrase",
+        frenchPhrase: "Se mesurer à / S'en sortir face à",
+        definition: "To perform or succeed when tested or compared against a rival method or standard.",
+        frenchDefinition: "Obtenir des résultats ou s'en sortir lorsqu'on est testé ou comparé à une méthode concurrente.",
+        example: "Researchers wanted to see how immersion students would fare against peers who received explicit grammar lessons.",
+        frenchExample: "Les chercheurs voulaient voir comment les élèves en immersion s'en sortiraient face à leurs pairs ayant reçu des cours de grammaire explicite.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <rect x="38" y="34" width="64" height="48" rx="10" fill="#132238"/>
+          <text x="70" y="62" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">INPUT</text>
+          <text x="120" y="63" text-anchor="middle" fill="#c85a32" font-size="13" font-weight="extrabold">VS</text>
+          <rect x="138" y="34" width="64" height="48" rx="10" fill="#2f6f5e"/>
+          <text x="170" y="62" text-anchor="middle" fill="white" font-size="11" font-weight="bold">MIXED</text>
+        </svg>`
+      },
+      {
+        num: 4,
+        phrase: "To hold up",
+        phonetics: "/tuː həʊld ʌp/ • phrasal verb",
+        frenchPhrase: "Tenir la route / Résister à l'épreuve",
+        definition: "To remain valid, credible, or supported when tested against real-world evidence.",
+        frenchDefinition: "Rester valide, crédible ou confirmé lorsqu'on est confronté aux preuves scientifiques ou à la réalité.",
+        example: "While the idea sounds intuitive at first, it doesn't fully hold up under rigorous experimental scrutiny.",
+        frenchExample: "Bien que l'idée semble intuitive au premier abord, elle ne tient pas entièrement la route face à un examen expérimental rigoureux.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <rect x="44" y="24" width="152" height="16" rx="4" fill="#132238"/>
+          <rect x="64" y="40" width="18" height="44" rx="3" fill="#2f6f5e"/>
+          <rect x="158" y="40" width="18" height="44" rx="3" fill="#2f6f5e"/>
+          <rect x="36" y="84" width="168" height="10" rx="4" fill="#c85a32"/>
+        </svg>`
+      },
+      {
+        num: 5,
+        phrase: "To pick up (a language)",
+        phonetics: "/tuː pɪk ʌp/ • phrasal verb",
+        frenchPhrase: "Apprendre sur le tas / Assimiler naturellement",
+        definition: "To acquire a skill or language naturally through exposure and daily interaction rather than formal study.",
+        frenchDefinition: "Acquérir une compétence ou une langue naturellement par l'exposition et l'interaction quotidienne plutôt que par une étude formelle.",
+        example: "Living in Madrid for six months helped Lucas pick up conversational Spanish much faster than he expected.",
+        frenchExample: "Vivre à Madrid pendant six mois a aidé Lucas à assimiler l'espagnol courant beaucoup plus vite qu'il ne le pensait.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <circle cx="80" cy="58" r="24" fill="white" stroke="#132238" stroke-width="2.5"/>
+          <text x="80" y="63" text-anchor="middle" fill="#c85a32" font-size="12" font-weight="bold">¡Hola!</text>
+          <path d="M112 58 H148 M140 50 L148 58 L140 66" stroke="#2f6f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="174" cy="58" r="20" fill="#2f6f5e"/>
+          <path d="M166 58 L172 64 L184 52" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        num: 6,
+        phrase: "To take a stab at",
+        phonetics: "/tuː teɪk ə stæb æt/ • idiom",
+        frenchPhrase: "Tenter sa chance / Essayer de faire",
+        definition: "To make an initial attempt at doing or solving something, even if you are not yet an expert.",
+        frenchDefinition: "Faire une première tentative pour accomplir ou résoudre quelque chose, même sans être encore expert.",
+        example: "Even if you only know basic vocabulary, you should take a stab at ordering your coffee in Italian.",
+        frenchExample: "Même si tu ne connais que le vocabulaire de base, tu devrais essayer de commander ton café en italien.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <circle cx="156" cy="58" r="28" stroke="#132238" stroke-width="2.5" fill="white"/>
+          <circle cx="156" cy="58" r="16" stroke="#c85a32" stroke-width="2.5"/>
+          <circle cx="156" cy="58" r="5" fill="#2f6f5e"/>
+          <path d="M56 58 H148 M138 50 L148 58 L138 66" stroke="#c85a32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        num: 7,
+        phrase: "After the fact",
+        phonetics: "/ˈɑːf.tər ðə fækt/ • prepositional phrase",
+        frenchPhrase: "Après coup / A posteriori",
+        definition: "Occurring, analyzed, or explained only after an event has already taken place.",
+        frenchDefinition: "Qui se produit, s'analyse ou s'explique seulement après qu'un événement a déjà eu lieu.",
+        example: "It is easy to claim after the fact that any successful learner simply got 'the right kind of input.'",
+        frenchExample: "Il est facile d'affirmer après coup que tout apprenant qui réussit a simplement reçu « le bon type d'input ».",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <circle cx="74" cy="58" r="22" fill="#132238"/>
+          <text x="74" y="62" text-anchor="middle" fill="white" font-size="10" font-weight="bold">EVENT</text>
+          <path d="M104 58 H138 M130 51 L138 58 L130 65" stroke="#c85a32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="146" y="36" width="56" height="44" rx="8" fill="white" stroke="#2f6f5e" stroke-width="2.5"/>
+          <text x="174" y="62" text-anchor="middle" fill="#2f6f5e" font-size="10" font-weight="bold">EXPLAIN</text>
+        </svg>`
+      },
+      {
+        num: 8,
+        phrase: "To be partial to",
+        phonetics: "/tuː biː ˈpɑː.ʃəl tuː/ • adjective phrase",
+        frenchPhrase: "Avoir un faible pour / Préférer",
+        definition: "To have a particular fondness, liking, or preference for something.",
+        frenchDefinition: "Avoir une préférence marquée, une affection ou un penchant particulier pour quelque chose.",
+        example: "Personally, I'm quite partial to podcasts with transcripts because I can listen and check unfamiliar words.",
+        frenchExample: "Personnellement, j'ai un faible pour les podcasts avec transcriptions parce que je peux écouter et vérifier les mots inconnus.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <rect x="48" y="36" width="56" height="44" rx="8" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="76" y="62" text-anchor="middle" fill="#64748b" font-size="11" font-weight="bold">A</text>
+          <rect x="136" y="32" width="60" height="52" rx="10" fill="#c85a32"/>
+          <text x="166" y="63" text-anchor="middle" fill="white" font-size="14" font-weight="extrabold">B ★</text>
+        </svg>`
+      },
+      {
+        num: 9,
+        phrase: "To speed (someone) along",
+        phonetics: "/tuː spiːd əˈlɒŋ/ • phrasal verb",
+        frenchPhrase: "Faire progresser plus vite / Accélérer le parcours",
+        definition: "To help someone make faster progress or reach a goal more quickly.",
+        frenchDefinition: "Aider quelqu'un à progresser plus rapidement ou à atteindre un objectif plus vite.",
+        example: "A few targeted pronunciation tips from a tutor can really speed you along when you're learning tricky sounds.",
+        frenchExample: "Quelques conseils ciblés de prononciation d'un tuteur peuvent vraiment vous faire progresser plus vite lorsque vous apprenez des sons difficiles.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <path d="M52 58 H168" stroke="#132238" stroke-width="3" stroke-linecap="round"/>
+          <path d="M154 44 L170 58 L154 72" stroke="#c85a32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M126 44 L142 58 L126 72" stroke="#2f6f5e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        num: 10,
+        phrase: "To run into the limits of",
+        phonetics: "/tuː rʌn ˈɪn.tuː ðə ˈlɪm.ɪts ɒv/ • verb phrase",
+        frenchPhrase: "Se heurter aux limites de",
+        definition: "To reach the point where a method, tool, or approach stops being sufficient on its own.",
+        frenchDefinition: "Atteindre le point où une méthode, un outil ou une approche cesse d'être suffisant à lui seul.",
+        example: "Once you reach an intermediate plateau, you often run into the limits of passive flashcard apps.",
+        frenchExample: "Une fois que vous atteignez un palier intermédiaire, vous vous heurtez souvent aux limites des applications passives de cartes mémoire.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <path d="M46 58 H142 M132 50 L142 58 L132 66" stroke="#2f6f5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="154" y="26" width="14" height="64" rx="4" fill="#c85a32"/>
+          <text x="186" y="62" fill="#132238" font-size="11" font-weight="extrabold">MAX</text>
+        </svg>`
+      },
+      {
+        num: 11,
+        phrase: "To tilt results toward",
+        phonetics: "/tuː tɪlt rɪˈzʌlts təˈwɔːd/ • verb phrase",
+        frenchPhrase: "Faire pencher les résultats en faveur de",
+        definition: "To bias or shift experimental outcomes so they favor one particular method or conclusion.",
+        frenchDefinition: "Biaisier ou orienter les résultats expérimentaux de manière à favoriser une méthode ou une conclusion particulière.",
+        example: "Using only fill-in-the-blank grammar tests can tilt results toward students who memorized textbook rules.",
+        frenchExample: "Utiliser uniquement des tests de grammaire à trous peut faire pencher les résultats en faveur des élèves qui ont mémorisé les règles du manuel.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <polygon points="120,62 108,88 132,88" fill="#132238"/>
+          <line x1="60" y1="46" x2="180" y2="74" stroke="#c85a32" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="172" cy="58" r="11" fill="#2f6f5e"/>
+        </svg>`
+      },
+      {
+        num: 12,
+        phrase: "At all costs",
+        phonetics: "/æt ɔːl kɒsts/ • idiom",
+        frenchPhrase: "À tout prix",
+        definition: "Regardless of the effort, difficulty, or sacrifice required; without exception.",
+        frenchDefinition: "Quels que soient l'effort, la difficulté ou le sacrifice nécessaires ; sans exception.",
+        example: "Extreme advocates sometimes argue that explicit grammar rules should be avoided at all costs.",
+        frenchExample: "Les partisans les plus radicaux soutiennent parfois que les règles de grammaire explicites doivent être évitées à tout prix.",
+        svg: `<svg viewBox="0 0 240 116" class="w-full h-28 rounded-xl bg-[#faf7f2]" fill="none">
+          <path d="M120 22 L156 36 V62 C156 82 140 94 120 100 C100 94 84 82 84 62 V36 Z" fill="#132238"/>
+          <path d="M108 48 L132 72 M132 48 L108 72" stroke="#c85a32" stroke-width="4" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    /* ==========================================================================
+       3. DIALOGUE DATA (10 NATURAL TURNS WITH BOLDED EXPRESSIONS & FR TOGGLES)
+    ========================================================================== */
+    const dialogueData = [
+      {
+        speaker: "Elena",
+        role: "Product Designer",
+        en: "Hey Marcus, I saw you watching that Language Jones video at lunch. Are you rethinking how you're trying <strong>to pick up</strong> Japanese?",
+        fr: "Salut Marcus, je t'ai vu regarder cette vidéo de Language Jones à midi. Tu es en train de repenser ta façon d'assimiler le japonais ?"
+      },
+      {
+        speaker: "Marcus",
+        role: "Data Analyst",
+        en: "Honestly, yes! For six months I listened to podcasts only, thinking explicit grammar should be avoided <strong>at all costs</strong>.",
+        fr: "Honnêtement, oui ! Pendant six mois, j'ai uniquement écouté des podcasts, en pensant que la grammaire explicite devait être évitée à tout prix."
+      },
+      {
+        speaker: "Elena",
+        role: "Product Designer",
+        en: "That's what so many influencers claim online while trying <strong>to hawk their wares</strong>—but how did that approach actually work for you?",
+        fr: "C'est ce que tant d'influenceurs affirment en ligne tout en essayant de vendre leur marchandise — mais comment cette approche a-t-elle réellement fonctionné pour toi ?"
+      },
+      {
+        speaker: "Marcus",
+        role: "Data Analyst",
+        en: "My listening improved, but I eventually <strong>ran into the limits of</strong> passive input whenever I tried to form complex sentences.",
+        fr: "Ma compréhension orale s'est améliorée, mais je me suis finalement heurté aux limites de l'input passif dès que j'essayais de former des phrases complexes."
+      },
+      {
+        speaker: "Elena",
+        role: "Product Designer",
+        en: "I loved how Taylor Jones <strong>laid out</strong> the Canadian French immersion research—those students understood everything, yet their grammar didn't fully <strong>hold up</strong>.",
+        fr: "J'ai adoré la façon dont Taylor Jones a exposé les recherches sur l'immersion française au Canada — ces élèves comprenaient tout, et pourtant leur grammaire ne tenait pas entièrement la route."
+      },
+      {
+        speaker: "Marcus",
+        role: "Data Analyst",
+        en: "Exactly! And it makes sense why pure immersion studies didn't <strong>fare against</strong> balanced instruction as well as people assumed.",
+        fr: "Exactement ! Et on comprend pourquoi les études sur l'immersion pure ne se sont pas aussi bien mesurées à un enseignement équilibré que les gens le supposaient."
+      },
+      {
+        speaker: "Elena",
+        role: "Product Designer",
+        en: "Plus, defining 'i + 1' only <strong>after the fact</strong> makes it impossible to measure objectively—and grammar-only tests can <strong>tilt results toward</strong> memorization too.",
+        fr: "De plus, définir « i + 1 » uniquement après coup le rend impossible à mesurer objectivement — et les tests uniquement grammaticaux peuvent aussi faire pencher les résultats en faveur de la mémorisation."
+      },
+      {
+        speaker: "Marcus",
+        role: "Data Analyst",
+        en: "Totally. Personally, I'm still <strong>partial to</strong> watching cooking shows in Japanese, because enjoying the content keeps me consistent.",
+        fr: "Tout à fait. Personnellement, j'ai toujours un faible pour les émissions de cuisine en japonais, parce qu'apprécier le contenu me permet de rester régulier."
+      },
+      {
+        speaker: "Elena",
+        role: "Product Designer",
+        en: "Keep doing that, and add twenty minutes of targeted grammar and speaking practice—it'll really <strong>speed you along</strong>!",
+        fr: "Continue comme ça, et ajoute vingt minutes de pratique ciblée de la grammaire et de l'oral — cela te fera vraiment progresser plus vite !"
+      },
+      {
+        speaker: "Marcus",
+        role: "Data Analyst",
+        en: "Deal! In fact, I'm going to book a conversation tutor tonight and <strong>take a stab at</strong> explaining my research project in Japanese.",
+        fr: "Marché conclu ! D'ailleurs, je vais réserver un tuteur de conversation ce soir et tenter ma chance en expliquant mon projet de recherche en japonais."
+      }
+    ];
+
+    /* ==========================================================================
+       4. QUIZ RENDERING & STATE LOGIC
+    ========================================================================== */
+    const userAnswers = {};
+    let currentFilter = "all";
+    const optionLetters = ["A", "B", "C", "D"];
+
+    const categoryBadgeStyles = {
+      Comprehension: "bg-[#132238]/10 text-[#132238] border-[#132238]/25",
+      Vocabulary: "bg-[#c85a32]/12 text-[#a64420] border-[#c85a32]/30",
+      Grammar: "bg-[#2f6f5e]/12 text-[#2f6f5e] border-[#2f6f5e]/30",
+      Pronunciation: "bg-amber-500/15 text-amber-800 border-amber-500/35"
+    };
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      const filtered = currentFilter === "all"
+        ? quizData
+        : quizData.filter(q => q.category === currentFilter);
+
+      filtered.forEach((q) => {
+        const answeredIdx = userAnswers[q.id];
+        const isAnswered = answeredIdx !== undefined;
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-[#e4ddd1] shadow-sm p-5 sm:p-7 transition hover:border-[#c9bfae]";
+        card.id = `question-card-${q.id}`;
+
+        const headerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Question ${q.id} of 20</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${categoryBadgeStyles[q.category]}">
+              ${q.category}
+            </span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-[#132238] leading-snug mb-5">
+            ${q.question}
+          </h3>
+        `;
+
+        const optionsHTML = q.options.map((optText, idx) => {
+          let btnClasses = "border-[#e4ddd1] bg-[#faf7f2] hover:bg-[#f3ede3] hover:border-[#132238]/40 text-[#132238]";
+          let badgeClasses = "bg-white text-[#132238] border-[#d6cfc2]";
+          let statusTag = "";
+
+          if (isAnswered) {
+            if (idx === q.correct) {
+              btnClasses = "border-[#2f6f5e] bg-[#e6f1ee] text-[#132238] ring-1 ring-[#2f6f5e]";
+              badgeClasses = "bg-[#2f6f5e] text-white border-[#2f6f5e]";
+              statusTag = `<span class="ml-auto text-xs font-extrabold text-[#2f6f5e] shrink-0">✓ Correct</span>`;
+            } else if (idx === answeredIdx) {
+              btnClasses = "border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+              badgeClasses = "bg-rose-600 text-white border-rose-600";
+              statusTag = `<span class="ml-auto text-xs font-extrabold text-rose-600 shrink-0">✕ Your Answer</span>`;
+            } else {
+              btnClasses = "border-[#e4ddd1] bg-[#faf7f2]/50 text-slate-400 opacity-65";
+              badgeClasses = "bg-white text-slate-400 border-[#e4ddd1]";
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              ${isAnswered ? "disabled" : ""}
+              onclick="handleOptionClick(${q.id}, ${idx})"
+              class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border flex items-center gap-3.5 ${btnClasses} ${isAnswered ? "cursor-default" : "cursor-pointer"}">
+              <span class="w-7 h-7 shrink-0 rounded-lg border flex items-center justify-center text-xs font-extrabold ${badgeClasses}">
+                ${optionLetters[idx]}
+              </span>
+              <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+              ${statusTag}
+            </button>
+          `;
+        }).join("");
+
+        let explanationHTML = "";
+        if (isAnswered) {
+          const isRight = answeredIdx === q.correct;
+          explanationHTML = `
+            <div class="mt-5 p-4 rounded-xl border ${isRight ? "bg-[#e6f1ee] border-[#2f6f5e]/40" : "bg-amber-50 border-amber-400/60"} animate-fadeIn">
+              <div class="flex items-center gap-2 font-bold text-sm mb-1 ${isRight ? "text-[#2f6f5e]" : "text-[#a64420]"}">
+                <span>${isRight ? "✓ Correct!" : `✕ Incorrect — Correct answer: ${optionLetters[q.correct]}`}</span>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                ${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          ${headerHTML}
+          <div class="space-y-2.5">${optionsHTML}</div>
+          ${explanationHTML}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleOptionClick(questionId, optionIndex) {
+      if (userAnswers[questionId] !== undefined) return;
+      userAnswers[questionId] = optionIndex;
+      updateScoreUI();
+      renderQuiz();
+    }
+
+    function updateScoreUI() {
+      const answeredIds = Object.keys(userAnswers);
+      const totalAnswered = answeredIds.length;
+      let score = 0;
+
+      answeredIds.forEach(idStr => {
+        const q = quizData.find(item => item.id === Number(idStr));
+        if (q && userAnswers[idStr] === q.correct) {
+          score++;
+        }
+      });
+
+      const pct = (totalAnswered / 20) * 100;
+      document.getElementById("live-score").textContent = `Score: ${score} / 20`;
+      document.getElementById("answered-count").textContent = `(${totalAnswered}/20)`;
+      document.getElementById("nav-progress-bar").style.width = `${pct}%`;
+      document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+
+      const summaryBanner = document.getElementById("quiz-summary-banner");
+      if (totalAnswered === 20) {
+        summaryBanner.classList.remove("hidden");
+        document.getElementById("summary-headline").textContent = `Final Score: ${score} / 20 (${Math.round((score / 20) * 100)}%)`;
+        let feedback = "Outstanding command of Second Language Acquisition research, grammar, and English phonology!";
+        if (score < 12) feedback = "Good start! Read through the explanations above and reset the quiz to boost your score.";
+        else if (score < 17) feedback = "Solid performance! Review the missed explanations above to aim for 20/20.";
+        document.getElementById("summary-subtext").textContent = feedback;
+      } else {
+        summaryBanner.classList.add("hidden");
+      }
+    }
+
+    function resetQuiz() {
+      for (const key in userAnswers) {
+        delete userAnswers[key];
+      }
+      updateScoreUI();
+      renderQuiz();
+      showToast("Quiz reset! All 20 questions are ready.");
+    }
+
+    document.getElementById("reset-quiz-btn").addEventListener("click", resetQuiz);
+
+    // Filter tabs event listeners
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-[#e4ddd1] hover:border-[#132238] transition cursor-pointer";
+        });
+        btn.className = "filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#132238] text-white transition cursor-pointer";
+        currentFilter = btn.getAttribute("data-filter");
+        renderQuiz();
+      });
+    });
+
+    /* ==========================================================================
+       5. 12 EXPRESSIONS RENDERING & FRENCH TRANSLATION TOGGLES
+    ========================================================================== */
+    let allExpressionsTranslated = false;
+
+    function renderExpressions() {
+      const grid = document.getElementById("expressions-grid");
+      grid.innerHTML = "";
+
+      expressionsData.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-[#e4ddd1] shadow-sm p-5 flex flex-col justify-between hover:border-[#c9bfae] transition";
+
+        card.innerHTML = `
+          <div>
+            <!-- Custom SVG Vector Illustration -->
+            <div class="mb-4 overflow-hidden rounded-xl border border-[#e4ddd1]">
+              ${item.svg}
+            </div>
+
+            <!-- Expression Title & Phonetics -->
+            <h3 class="text-lg font-extrabold text-[#132238] leading-snug mb-1">
+              <span class="text-[#c85a32] mr-1">${item.num}.</span> "${item.phrase}"
+            </h3>
+            <p class="text-[11px] font-semibold text-[#2f6f5e] mb-3">${item.phonetics}</p>
+
+            <!-- English Definition -->
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+              ${item.definition}
+            </p>
+
+            <!-- Everyday Concrete Example -->
+            <div class="bg-[#faf7f2] rounded-xl p-3.5 border border-[#e4ddd1] mb-4">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#2f6f5e] mb-1">Everyday Example</span>
+              <p class="text-xs sm:text-sm text-[#132238] italic leading-relaxed">
+                "${item.example}"
+              </p>
+            </div>
+
+            <!-- French Translation Box (Hidden by Default) -->
+            <div id="expr-fr-${item.num}" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 animate-fadeIn">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-[#a64420] mb-1">French Translation</span>
+              <p class="text-xs sm:text-sm font-bold text-[#132238] mb-1">→ ${item.frenchPhrase}</p>
+              <p class="text-xs text-slate-700 mb-2 leading-relaxed">${item.frenchDefinition}</p>
+              <p class="text-xs text-[#a64420] italic leading-relaxed">« ${item.frenchExample} »</p>
+            </div>
+          </div>
+
+          <!-- Toggle Button -->
+          <button
+            type="button"
+            id="expr-btn-${item.num}"
+            onclick="toggleSingleExpression(${item.num})"
+            class="w-full py-2.5 px-3 rounded-xl text-xs font-bold border border-[#e4ddd1] bg-[#f3ede3] hover:bg-[#e8dfd0] text-[#132238] transition cursor-pointer">
+            Show French Translation
+          </button>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleSingleExpression(num) {
+      const box = document.getElementById(`expr-fr-${num}`);
+      const btn = document.getElementById(`expr-btn-${num}`);
+      const isHidden = box.classList.contains("hidden");
+
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.textContent = "Hide French Translation";
+        btn.classList.add("border-[#c85a32]", "bg-[#c85a32]", "text-white");
+        btn.classList.remove("bg-[#f3ede3]", "text-[#132238]");
+      } else {
+        box.classList.add("hidden");
+        btn.textContent = "Show French Translation";
+        btn.classList.remove("border-[#c85a32]", "bg-[#c85a32]", "text-white");
+        btn.classList.add("bg-[#f3ede3]", "text-[#132238]");
+      }
+    }
+
+    document.getElementById("toggle-all-expressions-btn").addEventListener("click", () => {
+      allExpressionsTranslated = !allExpressionsTranslated;
+      expressionsData.forEach(item => {
+        const box = document.getElementById(`expr-fr-${item.num}`);
+        const btn = document.getElementById(`expr-btn-${item.num}`);
+        if (allExpressionsTranslated) {
+          box.classList.remove("hidden");
+          btn.textContent = "Hide French Translation";
+          btn.classList.add("border-[#c85a32]", "bg-[#c85a32]", "text-white");
+          btn.classList.remove("bg-[#f3ede3]", "text-[#132238]");
+        } else {
+          box.classList.add("hidden");
+          btn.textContent = "Show French Translation";
+          btn.classList.remove("border-[#c85a32]", "bg-[#c85a32]", "text-white");
+          btn.classList.add("bg-[#f3ede3]", "text-[#132238]");
+        }
+      });
+    });
+
+    /* ==========================================================================
+       6. DIALOGUE RENDERING, TRANSLATION TOGGLES & WEB SPEECH AUDIO
+    ========================================================================== */
+    let allDialogueTranslated = false;
+    let isSpeaking = false;
+
+    function renderDialogue() {
+      const container = document.getElementById("dialogue-container");
+      container.innerHTML = "";
+
+      dialogueData.forEach((turn, idx) => {
+        const isElena = turn.speaker === "Elena";
+        const row = document.createElement("div");
+        row.id = `dialogue-line-${idx}`;
+        row.className = `p-4 sm:p-5 rounded-2xl bg-white border ${isElena ? "border-[#2f6f5e]/30" : "border-[#c85a32]/30"} shadow-sm transition-all duration-200`;
+
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold text-white ${isElena ? "bg-[#2f6f5e]" : "bg-[#c85a32]"}">
+                ${turn.speaker[0]}
+              </span>
+              <div>
+                <span class="font-bold text-sm text-[#132238]">${turn.speaker}</span>
+                <span class="text-xs text-slate-500 ml-1.5">• ${turn.role}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="speakSingleLine(${idx})"
+                title="Listen to this line"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[#e4ddd1] bg-[#faf7f2] hover:bg-[#f3ede3] text-[#132238] transition cursor-pointer">
+                🔊
+              </button>
+              <button
+                type="button"
+                id="dlg-btn-${idx}"
+                onclick="toggleSingleDialogue(${idx})"
+                class="px-3 py-1 rounded-lg text-xs font-extrabold border border-[#e4ddd1] bg-[#f3ede3] hover:bg-[#e8dfd0] text-[#132238] transition cursor-pointer">
+                FR
+              </button>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#132238] leading-relaxed sm:pl-10 [&_strong]:text-[#c85a32] [&_strong]:font-bold">
+            ${turn.en}
+          </p>
+
+          <div id="dlg-fr-${idx}" class="hidden mt-3 sm:ml-10 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-slate-700 italic animate-fadeIn">
+            ${turn.fr}
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    function toggleSingleDialogue(idx) {
+      const box = document.getElementById(`dlg-fr-${idx}`);
+      const btn = document.getElementById(`dlg-btn-${idx}`);
+      const isHidden = box.classList.contains("hidden");
+
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.classList.add("bg-[#c85a32]", "text-white", "border-[#c85a32]");
+        btn.classList.remove("bg-[#f3ede3]", "text-[#132238]");
+      } else {
+        box.classList.add("hidden");
+        btn.classList.remove("bg-[#c85a32]", "text-white", "border-[#c85a32]");
+        btn.classList.add("bg-[#f3ede3]", "text-[#132238]");
+      }
+    }
+
+    document.getElementById("toggle-all-dialogue-btn").addEventListener("click", (e) => {
+      allDialogueTranslated = !allDialogueTranslated;
+      dialogueData.forEach((_, idx) => {
+        const box = document.getElementById(`dlg-fr-${idx}`);
+        const btn = document.getElementById(`dlg-btn-${idx}`);
+        if (allDialogueTranslated) {
+          box.classList.remove("hidden");
+          btn.classList.add("bg-[#c85a32]", "text-white", "border-[#c85a32]");
+          btn.classList.remove("bg-[#f3ede3]", "text-[#132238]");
+        } else {
+          box.classList.add("hidden");
+          btn.classList.remove("bg-[#c85a32]", "text-white", "border-[#c85a32]");
+          btn.classList.add("bg-[#f3ede3]", "text-[#132238]");
+        }
+      });
+      e.target.textContent = allDialogueTranslated
+        ? "Hide French Translation"
+        : "Show French Translation";
+    });
+
+    function clearDialogueHighlights() {
+      dialogueData.forEach((_, idx) => {
+        const el = document.getElementById(`dialogue-line-${idx}`);
+        if (el) {
+          el.classList.remove("ring-2", "ring-[#2f6f5e]", "bg-[#e6f1ee]/40");
+        }
+      });
+    }
+
+    function speakSingleLine(idx) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      document.getElementById("listen-btn-label").textContent = "Listen to Dialogue";
+
+      const turn = dialogueData[idx];
+      const cleanText = turn.en.replace(/<[^>]*>/g, "");
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = "en-US";
+      utterance.rate = 0.98;
+      utterance.pitch = turn.speaker === "Elena" ? 1.12 : 0.92;
+
+      utterance.onstart = () => {
+        clearDialogueHighlights();
+        const lineEl = document.getElementById(`dialogue-line-${idx}`);
+        if (lineEl) lineEl.classList.add("ring-2", "ring-[#2f6f5e]", "bg-[#e6f1ee]/40");
+      };
+      utterance.onend = () => clearDialogueHighlights();
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.getElementById("listen-dialogue-btn").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        showToast("Speech synthesis is not supported in this browser.");
+        return;
+      }
+
+      const label = document.getElementById("listen-btn-label");
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        label.textContent = "Listen to Dialogue";
+        clearDialogueHighlights();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      isSpeaking = true;
+      label.textContent = "Stop";
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoices = voices.filter(v => v.lang.startsWith("en"));
+
+      dialogueData.forEach((turn, idx) => {
+        const cleanText = turn.en.replace(/<[^>]*>/g, "");
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = "en-US";
+        utterance.rate = 0.98;
+        utterance.pitch = turn.speaker === "Elena" ? 1.12 : 0.92;
+
+        if (enVoices.length > 1) {
+          utterance.voice = turn.speaker === "Elena" ? enVoices[0] : enVoices[1];
+        }
+
+        utterance.onstart = () => {
+          clearDialogueHighlights();
+          const lineEl = document.getElementById(`dialogue-line-${idx}`);
+          if (lineEl) {
+            lineEl.classList.add("ring-2", "ring-[#2f6f5e]", "bg-[#e6f1ee]/40");
+          }
+        };
+
+        utterance.onend = () => {
+          if (idx === dialogueData.length - 1) {
+            isSpeaking = false;
+            label.textContent = "Listen to Dialogue";
+            clearDialogueHighlights();
+          }
+        };
+
+        window.speechSynthesis.speak(utterance);
+      });
+    });
+
+    /* ==========================================================================
+       7. TOAST HELPER & INITIALIZATION
+    ========================================================================== */
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderQuiz();
+      renderExpressions();
+      renderDialogue();
+    });
+  </script>
+</body>
+</html>
